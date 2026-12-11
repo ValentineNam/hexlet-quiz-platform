@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-24",
+  "shutdown_deadline_ms": 5000,
+  "shutdown_tolerance_ms": 1500,
+  "shutdown": [
+    {
+      "case": "healthy SIGTERM after readiness recovery",
+      "signal": "SIGTERM",
+      "mixed_signals": false,
+      "exit": -15,
+      "elapsed_ms": 3.8593339268118143,
+      "deadline_markers": 0,
+      "children_before": [],
+      "children_remaining": []
+    },
+    {
+      "case": "paused DB without readiness query",
+      "signal": "SIGTERM",
+      "mixed_signals": false,
+      "exit": -15,
+      "elapsed_ms": 3.8376660086214542,
+      "deadline_markers": 0,
+      "children_before": [],
+      "children_remaining": []
+    },
+    {
+      "case": "paused DB with pending readiness",
+      "signal": "SIGTERM",
+      "mixed_signals": true,
+      "exit": 1,
+      "elapsed_ms": 5052.377582993358,
+      "deadline_markers": 1,
+      "children_before": [],
+      "children_remaining": []
+    },
+    {
+      "case": "restart after forced termination, healthy SIGINT",
+      "signal": "SIGINT",
+      "mixed_signals": false,
+      "exit": -2,
+      "elapsed_ms": 7.316541043110192,
+      "deadline_markers": 0,
+      "children_before": [],
+      "children_remaining": []
+    }
+  ],
+  "waves": [
+    {
+      "wave": 1,
+      "requests": 8,
+      "latencies_ms": [
+        1508.0390829825774, 1507.467917050235, 1507.997417007573,
+        1507.6945419423282, 1507.9385419376194, 1507.4020000174642,
+        1508.0203750403598, 1508.0860420130193
+      ],
+      "statuses": [503, 503, 503, 503, 503, 503, 503, 503]
+    },
+    {
+      "wave": 2,
+      "requests": 8,
+      "latencies_ms": [
+        1.8905409378930926, 3.459166968241334, 3.526999964378774,
+        2.772917039692402, 2.1940830629318953, 3.8024160312488675,
+        3.961542039178312, 2.479374990798533
+      ],
+      "statuses": [503, 503, 503, 503, 503, 503, 503, 503]
+    },
+    {
+      "wave": 3,
+      "requests": 8,
+      "latencies_ms": [
+        1.668625045567751, 1.6590839950367808, 3.0309170251712203,
+        2.6616660179570317, 3.280750010162592, 2.0817919867113233,
+        3.044291981495917, 2.310957992449403
+      ],
+      "statuses": [503, 503, 503, 503, 503, 503, 503, 503]
+    },
+    {
+      "wave": 4,
+      "requests": 8,
+      "latencies_ms": [
+        1.4672919642180204, 2.607709029689431, 1.5866250032559037,
+        2.75608291849494, 2.0052919862791896, 2.1542080212384462,
+        2.4205000372603536, 1.6006670193746686
+      ],
+      "statuses": [503, 503, 503, 503, 503, 503, 503, 503]
+    }
+  ],
+  "ready_after_unpause": {
+    "status": 200,
+    "body": "{\"status\":\"ready\"}",
+    "ms": 3.5155840450897813
+  },
+  "pending_http_during_shutdown": {
+    "status": 503,
+    "body": "{\"status\":\"not_ready\"}",
+    "ms": 1505.7929999893531
+  },
+  "ready_after_forced_restart": {
+    "status": 200,
+    "body": "{\"status\":\"ready\"}",
+    "ms": 8.389999973587692
+  },
+  "completed": true,
+  "container_removed": true,
+  "owned_api_stopped": true
+}

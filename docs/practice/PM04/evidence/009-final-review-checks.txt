@@ -1,0 +1,171 @@
+ПМ04. Финальное ревью, 11.12.2026 (Europe/Moscow).
+
+$ git rev-parse HEAD
+291aaa20bb1c2e00e334f9ec25fa25ecaeae26c4
+exit=0
+
+$ node --version
+v24.22.2
+exit=0
+
+$ pnpm --version
+10.34.9
+exit=0
+
+$ docker info --format {{.ServerVersion}}
+
+failed to connect to the docker API at unix://<HOME>/.colima/default/docker.sock; check if the path is correct and if the daemon is running: dial unix <HOME>/.colima/default/docker.sock: connect: no such file or directory
+exit=1
+
+$ docker --context default info --format {{.ServerVersion}}
+
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
+exit=1
+
+$ colima status
+time="2026-12-11T14:46:45+03:00" level=fatal msg="colima is not running"
+exit=1
+
+$ pnpm lint
+
+> hexlet-quiz-platform@0.0.0 lint <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> eslint .
+
+exit=0
+
+$ pnpm typecheck
+
+> hexlet-quiz-platform@0.0.0 typecheck <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> pnpm -r typecheck
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit -p tsconfig.test.json
+packages/shared typecheck: Done
+apps/web typecheck$ tsc --noEmit
+apps/api typecheck$ pnpm prepare:api && tsc --noEmit
+apps/api typecheck: > @quiz/api@0.0.0 prepare:api <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/api
+apps/api typecheck: > pnpm --filter @quiz/shared build && prisma generate
+apps/api typecheck: > @quiz/shared@0.0.0 build <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/packages/shared
+apps/api typecheck: > tsc
+apps/web typecheck: Done
+apps/api typecheck: Prisma schema loaded from prisma/schema.prisma
+apps/api typecheck: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 43ms
+apps/api typecheck: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api typecheck: Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+apps/api typecheck: Done
+exit=0
+
+$ pnpm test
+
+> hexlet-quiz-platform@0.0.0 test <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> pnpm -r --if-present test
+
+Scope: 3 of 4 workspace projects
+packages/shared test$ vitest run
+packages/shared test:  RUN  v3.2.4 <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/packages/shared
+packages/shared test:  ✓ src/question-validation.test.ts (98 tests) 8ms
+packages/shared test:  ✓ src/answer-scoring.test.ts (179 tests) 272ms
+packages/shared test:  Test Files  2 passed (2)
+packages/shared test:       Tests  277 passed (277)
+packages/shared test:    Start at  14:46:51
+packages/shared test:    Duration  608ms (transform 143ms, setup 0ms, collect 181ms, tests 280ms, environment 0ms, prepare 111ms)
+packages/shared test: Done
+apps/web test$ vitest run
+apps/api test$ pnpm prepare:api && tsc -p tsconfig.build.json && vitest run --exclude 'test/database.integration.test.ts'
+apps/api test: > @quiz/api@0.0.0 prepare:api <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/api
+apps/api test: > pnpm --filter @quiz/shared build && prisma generate
+apps/web test:  RUN  v3.2.4 <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/web
+apps/api test: > @quiz/shared@0.0.0 build <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/packages/shared
+apps/api test: > tsc
+apps/web test:  ✓ src/quiz-api.test.ts (42 tests) 13ms
+apps/web test:  ✓ src/quiz-draft.test.ts (6 tests) 4ms
+apps/api test: Prisma schema loaded from prisma/schema.prisma
+apps/api test: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 51ms
+apps/api test: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api test: Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+apps/web test:  ✓ src/App.test.tsx (30 tests) 609ms
+apps/web test:  ✓ src/QuizWorkspace.test.tsx (19 tests) 891ms
+apps/web test:  Test Files  4 passed (4)
+apps/web test:       Tests  97 passed (97)
+apps/web test:    Start at  14:46:52
+apps/web test:    Duration  1.83s (transform 187ms, setup 308ms, collect 630ms, tests 1.52s, environment 1.43s, prepare 224ms)
+apps/web test: Done
+apps/api test:  RUN  v3.2.4 <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/api
+apps/api test:  ✓ test/database-config.test.ts (4 tests) 2ms
+apps/api test:  ✓ test/readiness-lifecycle.test.ts (7 tests) 10ms
+apps/api test:  ✓ test/prepare-quiz.test.ts (21 tests) 5ms
+apps/api test:  ✓ test/startup.test.ts (13 tests) 403ms
+apps/api test:  ✓ test/health.test.ts (1 test) 80ms
+apps/api test:  ✓ test/quizzes-http.test.ts (7 tests) 108ms
+apps/api test:  ✓ test/shutdown-watchdog.test.ts (6 tests) 472ms
+apps/api test:    ✓ disconnect rejection is sanitized before reaching Nest logging  465ms
+apps/api test:  ✓ test/readiness.test.ts (4 tests) 1609ms
+apps/api test:    ✓ hung operation is bounded, shared, and safely settles after HTTP timeout  1516ms
+apps/api test:  ✓ test/shutdown-process.test.ts (1 test) 5446ms
+apps/api test:    ✓ compiled main forces bounded stop when a lifecycle hook never settles  5445ms
+apps/api test:  Test Files  9 passed (9)
+apps/api test:       Tests  64 passed (64)
+apps/api test:    Start at  14:46:54
+apps/api test:    Duration  5.73s (transform 430ms, setup 0ms, collect 2.41s, tests 8.13s, environment 1ms, prepare 603ms)
+apps/api test: Done
+exit=0
+
+$ python3 -B -m unittest discover -s scripts/diagnostics -p test_009_*.py -v
+test_nonzero_exit_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_nonzero_exit_removes_leftover_child_and_profile) ... ok
+test_success_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_success_removes_leftover_child_and_profile) ... ok
+test_timeout_removes_stubborn_child_and_profile (test_009_operational.ProcessTests.test_timeout_removes_stubborn_child_and_profile) ... ok
+test_benchmark_errors_stop_completion (test_009_operational.ResultTests.test_benchmark_errors_stop_completion) ... ok
+test_browser_failure_stops_main_gate (test_009_operational.ResultTests.test_browser_failure_stops_main_gate) ... ok
+test_browser_success_is_accepted (test_009_operational.ResultTests.test_browser_success_is_accepted) ... ok
+test_completion_rechecks_browser_result (test_009_operational.ResultTests.test_completion_rechecks_browser_result) ... ok
+test_successful_completion_is_preserved (test_009_operational.ResultTests.test_successful_completion_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.589s
+
+OK
+exit=0
+
+$ pnpm build
+
+> hexlet-quiz-platform@0.0.0 build <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> pnpm -r build
+
+Scope: 3 of 4 workspace projects
+packages/shared build$ tsc
+packages/shared build: Done
+apps/web build$ tsc --noEmit && vite build
+apps/api build$ pnpm prepare:api && tsc -p tsconfig.build.json
+apps/api build: > @quiz/api@0.0.0 prepare:api <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/api
+apps/api build: > pnpm --filter @quiz/shared build && prisma generate
+apps/api build: > @quiz/shared@0.0.0 build <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/packages/shared
+apps/api build: > tsc
+apps/web build: vite v7.2.2 building client environment for production...
+apps/web build: transforming...
+apps/api build: Prisma schema loaded from prisma/schema.prisma
+apps/api build: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 42ms
+apps/api build: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api build: Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+apps/web build: ✓ 37 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                   0.40 kB │ gzip:  0.27 kB
+apps/web build: dist/assets/index-D16bYaXG.css   12.21 kB │ gzip:  3.62 kB
+apps/web build: dist/assets/index-Bf37ExKy.js   219.71 kB │ gzip: 69.25 kB
+apps/web build: ✓ built in 533ms
+apps/web build: Done
+apps/api build: Done
+exit=0
+
+$ pnpm format:check
+
+> hexlet-quiz-platform@0.0.0 format:check <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+
+$ git diff --check
+
+exit=0

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-11",
+  "database": "Native isolated PostgreSQL18.4 Homebrew, NOT Docker17.6",
+  "checks": [
+    {
+      "command": ["pnpm", "--filter", "@quiz/api", "db:validate"],
+      "exit": 0
+    },
+    {
+      "command": ["pnpm", "--filter", "@quiz/api", "db:migrate"],
+      "exit": 0
+    },
+    {
+      "command": ["pnpm", "--filter", "@quiz/api", "test:integration"],
+      "exit": 0
+    }
+  ],
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "ready": {
+    "status": 200,
+    "body": {
+      "status": "ready"
+    }
+  },
+  "post_status": 201,
+  "stopped_health": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "stopped_ready": {
+    "status": 503,
+    "body": {
+      "status": "not_ready"
+    }
+  },
+  "stopped_quiz": {
+    "status": 503,
+    "body": {
+      "code": "DATABASE_UNAVAILABLE",
+      "message": "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u043a\u0432\u0438\u0437."
+    }
+  },
+  "recovered_ready": {
+    "status": 200,
+    "body": {
+      "status": "ready"
+    }
+  },
+  "same_api_pid_recovered": true,
+  "normal_shutdown_exit": -15,
+  "normal_shutdown_ms": 3.823167000518879,
+  "completed": true,
+  "own_api_stopped": true,
+  "own_pg_stopped": true
+}

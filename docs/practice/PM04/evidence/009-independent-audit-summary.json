@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-11",
+  "source_files_verified": 203,
+  "source_files_changed": 0,
+  "temporary_pg_clusters_stopped": true,
+  "owned_app_browser_processes_remaining": 0,
+  "checks": [
+    {
+      "command": ["node", "--version"],
+      "exit": 0
+    },
+    {
+      "command": ["pnpm", "--version"],
+      "exit": 0
+    },
+    {
+      "command": [
+        "pnpm",
+        "install",
+        "--frozen-lockfile",
+        "--store-dir",
+        "<AUDIT_ROOT>/store"
+      ],
+      "exit": 0
+    },
+    {
+      "command": ["pnpm", "lint"],
+      "exit": 0
+    },
+    {
+      "command": ["pnpm", "typecheck"],
+      "exit": 0
+    },
+    {
+      "command": ["pnpm", "test"],
+      "exit": 0
+    },
+    {
+      "command": ["pnpm", "build"],
+      "exit": 0
+    },
+    {
+      "command": ["pnpm", "format:check"],
+      "exit": 0
+    },
+    {
+      "command": ["git", "diff", "--check"],
+      "exit": 0
+    }
+  ],
+  "docker_limitation": "Colima default socket missing; Docker17.6 scenarios not rerun",
+  "native_db": "PostgreSQL18.4 isolated, 5 tests and HTTP stop/start passed",
+  "findings": [
+    "Aggregator marks completed=true with browser exit42 and five fixture HTTP404 errors",
+    "Real headless Chrome survives driver SIGKILL (timeout model), owned processes cleaned afterward"
+  ]
+}

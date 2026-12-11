@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-24",
+  "mode": "Installed Google Chrome, headless CDP; not manual visual inspection",
+  "checks": [
+    "Create via editor: exactly one POST, saved UUID shown",
+    "Public GET displayed, no correctness field or selection controls",
+    "Stopped DB: UI displays temporary server unavailability",
+    "Same API/page recovered; saved quiz reloads; no automatic repeat POST"
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "viewport": 320,
+      "scroll": 320
+    },
+    {
+      "width": 375,
+      "viewport": 375,
+      "scroll": 375
+    },
+    {
+      "width": 430,
+      "viewport": 430,
+      "scroll": 430
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "scroll": 768
+    },
+    {
+      "width": 1280,
+      "viewport": 1280,
+      "scroll": 1280
+    }
+  ],
+  "completed": true,
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.13",
+    "revision": "@4d790f9eb4c8abe65b8aaa3feba664e7c734ba56",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.11"
+  },
+  "savedId": "7224b500-b8f0-40dd-9493-782611842337",
+  "postCount": 1
+}

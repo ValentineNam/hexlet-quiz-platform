@@ -1,0 +1,563 @@
+{
+  "date": "2026-11-24",
+  "head": "291aaa20bb1c2e00e334f9ec25fa25ecaeae26c4",
+  "requests_per_cell_repeat": 50,
+  "repeats": 3,
+  "worktree": "published 291aaa2, clean independent install",
+  "source_sha256": {
+    "apps/api/src/main.ts": "f4d6290b921781909c8c9fafda1e1ab235f0b7339727e503c0ddff26b28b9aaf",
+    "apps/api/src/startup-config.ts": "7b216f6e27fcdc6fdaf10418334ea034b567e31d2af7a12f8b7408c4728e3ff7",
+    "apps/api/src/database/readiness.service.ts": "87b4b44cf7c76122c79b1d74e713e2f48c2fe722c7f1873458e31c04740d0931",
+    "apps/api/src/database/readiness.controller.ts": "792628ca5f1d453c33c6bce9c2e3badf5d83230e8effd7541199a6c34d1fedd2"
+  },
+  "concurrency": [1, 4],
+  "warmup_per_method": 10,
+  "http": [
+    {
+      "label": "default flag ready absent",
+      "status": 404,
+      "elapsed_ms": 0.844333,
+      "body": "{\"message\":\"Cannot GET /ready\",\"error\":\"Not Found\",\"statusCode\":404}"
+    },
+    {
+      "label": "default flag health",
+      "status": 200,
+      "elapsed_ms": 0.475417,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "label": "default flag quiz route absent",
+      "status": 404,
+      "elapsed_ms": 0.375417,
+      "body": "{\"message\":\"Cannot GET /quizzes/123e4567-e89b-42d3-a456-426614174000\",\"error\":\"Not Found\",\"statusCode\":404}"
+    },
+    {
+      "label": "POST valid",
+      "status": 201,
+      "elapsed_ms": 18.834458,
+      "body": "{\"id\":\"2a1b18bb-e365-4a74-b4f4-7fe63b39de35\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:05:34.770Z\",\"questions\":[{\"id\":\"d0c2f653-d814-45ec-8121-c0cea500e634\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"3f9a7552-0bc0-4404-a044-abb0bf94004c\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"
+    },
+    {
+      "label": "GET saved",
+      "status": 200,
+      "elapsed_ms": 3.501417,
+      "body": "{\"id\":\"2a1b18bb-e365-4a74-b4f4-7fe63b39de35\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:05:34.770Z\",\"questions\":[{\"id\":\"d0c2f653-d814-45ec-8121-c0cea500e634\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"3f9a7552-0bc0-4404-a044-abb0bf94004c\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"
+    },
+    {
+      "label": "invalid UUID",
+      "status": 400,
+      "elapsed_ms": 0.683625,
+      "body": "{\"message\":\"Validation failed (uuid v 4 is expected)\",\"error\":\"Bad Request\",\"statusCode\":400}"
+    },
+    {
+      "label": "missing quiz",
+      "status": 404,
+      "elapsed_ms": 1.597583,
+      "body": "{\"code\":\"QUIZ_NOT_FOUND\",\"message\":\"Квиз не найден.\"}"
+    },
+    {
+      "label": "malformed JSON",
+      "status": 400,
+      "elapsed_ms": 0.879792,
+      "body": "{\"message\":\"Unexpected end of JSON input\",\"error\":\"Bad Request\",\"statusCode\":400}"
+    },
+    {
+      "label": "oversized JSON",
+      "status": 413,
+      "elapsed_ms": 0.855542,
+      "body": "{\"statusCode\":413,\"message\":\"request entity too large\"}"
+    },
+    {
+      "label": "structured validation",
+      "status": 400,
+      "elapsed_ms": 0.5785,
+      "body": "{\"code\":\"INVALID_QUIZ\",\"errors\":[{\"code\":\"OUT_OF_RANGE\",\"field\":\"questions[0].timeLimitSeconds\",\"message\":\"Значение должно быть от 5 до 120 включительно.\"}]}"
+    },
+    {
+      "label": "ready while DB stopped",
+      "status": 503,
+      "elapsed_ms": 0.843166,
+      "body": "{\"status\":\"not_ready\"}"
+    },
+    {
+      "label": "GET while DB stopped",
+      "status": 503,
+      "elapsed_ms": 1.269208,
+      "body": "{\"code\":\"DATABASE_UNAVAILABLE\",\"message\":\"Не удалось получить квиз.\"}"
+    },
+    {
+      "label": "POST while DB stopped",
+      "status": 503,
+      "elapsed_ms": 1.163291,
+      "body": "{\"code\":\"DATABASE_UNAVAILABLE\",\"message\":\"Не удалось сохранить квиз.\"}"
+    },
+    {
+      "label": "health while DB stopped",
+      "status": 200,
+      "elapsed_ms": 0.224084,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "label": "POST after DB recovery",
+      "status": 201,
+      "elapsed_ms": 15.324541,
+      "body": "{\"id\":\"469736e8-e694-4fbb-a709-6e1ed8b87525\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:05:44.066Z\",\"questions\":[{\"id\":\"c70c8b8b-daae-4e9c-a9b8-a6a845e3a7ac\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"70d1989b-4eb5-4419-bced-729e64cc960d\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"
+    },
+    {
+      "label": "ready after DB restart",
+      "status": 200,
+      "elapsed_ms": 2.289,
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "label": "ready while DB paused 1",
+      "status": 503,
+      "elapsed_ms": 1504.083958,
+      "body": "{\"status\":\"not_ready\"}"
+    },
+    {
+      "label": "ready while DB paused 2",
+      "status": 503,
+      "elapsed_ms": 1.214375,
+      "body": "{\"status\":\"not_ready\"}"
+    },
+    {
+      "label": "health while DB paused",
+      "status": 200,
+      "elapsed_ms": 0.722708,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "label": "ready after unpause",
+      "status": 200,
+      "elapsed_ms": 2.494583,
+      "body": "{\"status\":\"ready\"}"
+    },
+    {
+      "label": "GET after pause",
+      "status": 200,
+      "elapsed_ms": 2.801791,
+      "body": "{\"id\":\"2a1b18bb-e365-4a74-b4f4-7fe63b39de35\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:05:34.770Z\",\"questions\":[{\"id\":\"d0c2f653-d814-45ec-8121-c0cea500e634\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"3f9a7552-0bc0-4404-a044-abb0bf94004c\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"
+    }
+  ],
+  "startup": [
+    {
+      "label": "PORT=abc",
+      "exit": 1,
+      "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"
+    },
+    {
+      "label": "PORT=0",
+      "exit": 1,
+      "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"
+    },
+    {
+      "label": "PORT=65536",
+      "exit": 1,
+      "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"
+    },
+    {
+      "label": "PORT=3000.5",
+      "exit": 1,
+      "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"
+    },
+    {
+      "label": "missing DATABASE_URL",
+      "exit": 1,
+      "output": "[Nest] 86491  - 11/24/2026, 7:05:27 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86491  - 11/24/2026, 7:05:27 PM   ERROR [ExceptionHandler] Error: DATABASE_URL обязателен при ENABLE_QUIZ_API=true.\n    at new PrismaService (/private/tmp/quiz009-clean-bok0k2gw/repo/apps/api/dist/database/prisma.service.js:19:19)\n    at Injector.instantiateClass (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:418:19)\n    at callback (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:70:45)\n    at async Injector.resolveConstructorParams (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:170:24)\n    at async Injector.loadInstance (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:75:13)\n    at async Injector.loadProvider (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:103:9)\n    at async /private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:56:13\n    at async Promise.all (index 3)\n    at async InstanceLoader.createInstancesOfProviders (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:55:9)\n    at async /private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:40:13\n"
+    },
+    {
+      "label": "invalid DATABASE_URL protocol",
+      "exit": 1,
+      "output": "[Nest] 86492  - 11/24/2026, 7:05:27 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86492  - 11/24/2026, 7:05:27 PM   ERROR [ExceptionHandler] Error: DATABASE_URL должен быть корректным PostgreSQL URL.\n    at new PrismaService (/private/tmp/quiz009-clean-bok0k2gw/repo/apps/api/dist/database/prisma.service.js:29:19)\n    at Injector.instantiateClass (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:418:19)\n    at callback (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:70:45)\n    at async Injector.resolveConstructorParams (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:170:24)\n    at async Injector.loadInstance (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:75:13)\n    at async Injector.loadProvider (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:103:9)\n    at async /private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:56:13\n    at async Promise.all (index 3)\n    at async InstanceLoader.createInstancesOfProviders (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:55:9)\n    at async /private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:40:13\n"
+    },
+    {
+      "label": "unavailable PostgreSQL at startup",
+      "exit": 1,
+      "output": "[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [InstanceLoader] AppModule dependencies initialized +30ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [InstanceLoader] QuizzesModule dependencies initialized +0ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RoutesResolver] AppController {/}: +2ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RouterExplorer] Mapped {/health, GET} route +1ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RoutesResolver] QuizzesController {/quizzes}: +0ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RouterExplorer] Mapped {/quizzes, POST} route +0ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RouterExplorer] Mapped {/quizzes/:id, GET} route +1ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RoutesResolver] ReadinessController {/}: +0ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RouterExplorer] Mapped {/ready, GET} route +0ms\nAPI не запущен. Проверьте конфигурацию подключения к БД.\n"
+    }
+  ],
+  "performance": [
+    {
+      "method": "GET",
+      "repeat": 1,
+      "concurrency": 1,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 2.06975,
+      "p95_ms": 2.730541,
+      "max_ms": 3.892375,
+      "wall_s": 0.1073854579590261,
+      "throughput_rps": 465.612392499904,
+      "status_counts": {
+        "200": 50
+      },
+      "latencies_ms": [
+        3.892375, 2.447167, 2.304834, 2.250875, 2.730541, 2.792417, 2.038458,
+        1.804583, 1.868042, 1.672917, 1.705167, 1.812083, 2.111916, 2.050917,
+        1.98325, 2.088958, 2.060166, 1.997833, 2.091208, 2.031625, 2.07425,
+        1.976375, 1.948375, 1.960959, 2.024333, 2.02425, 2.096417, 1.987041,
+        2.67425, 2.265166, 2.111791, 2.116666, 2.05325, 2.355959, 2.100583,
+        2.120541, 2.054875, 2.655708, 2.077958, 2.075083, 2.113583, 2.006083,
+        2.171458, 2.044542, 2.016334, 2.170542, 2.117292, 2.06975, 2.024125,
+        2.039041
+      ]
+    },
+    {
+      "method": "GET",
+      "repeat": 1,
+      "concurrency": 4,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 2.589167,
+      "p95_ms": 19.114291,
+      "max_ms": 24.977542,
+      "wall_s": 0.06178712495602667,
+      "throughput_rps": 809.2300788487009,
+      "status_counts": {
+        "200": 50
+      },
+      "latencies_ms": [
+        19.114291, 4.937584, 24.977542, 19.877667, 6.903875, 3.16975, 3.044125,
+        2.624542, 2.694709, 2.613542, 2.397, 2.454541, 2.806542, 2.495625,
+        2.959, 2.535583, 2.547917, 2.520417, 2.478667, 2.744375, 2.802084,
+        2.397667, 2.317542, 2.534083, 2.46675, 2.569041, 2.686583, 2.737208,
+        2.556166, 2.55025, 2.368542, 2.578375, 2.710542, 2.462333, 2.437916,
+        2.708292, 2.572542, 2.589167, 2.890125, 2.612166, 2.457916, 2.64375,
+        2.853292, 2.777208, 3.057667, 2.951167, 2.419333, 2.399375, 2.345375,
+        2.335
+      ]
+    },
+    {
+      "method": "POST",
+      "repeat": 1,
+      "concurrency": 1,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 5.066541,
+      "p95_ms": 7.176584,
+      "max_ms": 8.869541,
+      "wall_s": 0.26558412495069206,
+      "throughput_rps": 188.2642647006214,
+      "status_counts": {
+        "201": 50
+      },
+      "latencies_ms": [
+        8.869541, 5.4665, 7.176584, 5.41825, 5.5045, 5.065166, 5.340084,
+        5.054667, 5.072584, 4.898375, 5.1815, 5.040334, 4.987542, 5.560166,
+        5.302417, 5.066541, 5.682125, 5.136542, 4.783583, 4.9025, 5.2395,
+        4.913334, 4.858209, 4.882042, 5.106125, 6.721125, 5.926958, 4.976084,
+        6.166459, 7.238208, 5.288833, 5.321541, 4.9965, 4.934709, 4.85575,
+        4.812125, 5.1845, 4.683542, 4.749458, 4.846708, 5.033334, 4.735458,
+        5.087625, 4.892042, 5.143416, 4.980416, 5.017334, 5.096792, 5.21425,
+        5.047375
+      ]
+    },
+    {
+      "method": "POST",
+      "repeat": 1,
+      "concurrency": 4,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 6.87425,
+      "p95_ms": 8.454167,
+      "max_ms": 10.6005,
+      "wall_s": 0.0903377499198541,
+      "throughput_rps": 553.4784743294916,
+      "status_counts": {
+        "201": 50
+      },
+      "latencies_ms": [
+        10.168625, 8.454167, 8.214917, 10.6005, 6.900417, 6.921459, 6.729167,
+        6.254458, 6.656083, 6.706917, 6.782458, 6.772708, 7.565333, 7.1835,
+        7.033791, 7.02425, 7.776834, 7.128709, 7.102125, 7.074917, 7.442084,
+        6.854667, 6.851084, 7.267875, 7.161542, 7.637167, 7.130917, 7.071125,
+        6.87425, 6.664208, 6.009917, 6.219917, 6.647, 6.562125, 6.2655,
+        6.822083, 7.250666, 6.920833, 7.431166, 6.472, 6.2005, 7.900583,
+        6.142875, 7.854125, 6.408375, 6.343125, 6.643291, 6.332625, 5.424333,
+        5.634458
+      ]
+    },
+    {
+      "method": "GET",
+      "repeat": 2,
+      "concurrency": 1,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 1.948667,
+      "p95_ms": 2.327041,
+      "max_ms": 2.706125,
+      "wall_s": 0.09540154202841222,
+      "throughput_rps": 524.1005432082968,
+      "status_counts": {
+        "200": 50
+      },
+      "latencies_ms": [
+        1.889958, 1.502333, 1.390084, 1.454958, 1.385541, 1.495209, 1.739666,
+        1.631833, 1.496834, 1.394666, 1.439667, 1.441833, 1.977791, 1.7815,
+        1.716167, 1.915166, 1.947625, 1.879417, 1.99675, 1.90875, 1.921667,
+        1.8725, 1.81875, 1.856375, 1.948667, 2.119875, 2.087583, 2.25875,
+        2.405125, 2.145375, 2.066459, 2.055583, 2.190583, 2.143334, 1.789334,
+        1.776625, 2.032792, 2.104916, 2.000583, 2.084542, 1.982792, 1.993291,
+        2.0355, 2.327041, 2.706125, 2.043833, 2.08225, 1.993, 2.019792, 2.047834
+      ]
+    },
+    {
+      "method": "GET",
+      "repeat": 2,
+      "concurrency": 4,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 2.298792,
+      "p95_ms": 2.912125,
+      "max_ms": 3.355583,
+      "wall_s": 0.030269666924141347,
+      "throughput_rps": 1651.818638285804,
+      "status_counts": {
+        "200": 50
+      },
+      "latencies_ms": [
+        2.912125, 2.646291, 3.355583, 3.302916, 2.242458, 2.239083, 2.109792,
+        2.105625, 2.290583, 2.09125, 2.048541, 2.138792, 2.031375, 2.130583,
+        2.544667, 2.529875, 2.221416, 2.18725, 2.573458, 2.331125, 2.01125,
+        2.292459, 2.618291, 2.436667, 2.298792, 1.962375, 2.595583, 2.302959,
+        2.400334, 1.905083, 2.350125, 2.572834, 2.286666, 2.243333, 2.010125,
+        2.610417, 2.108542, 2.126333, 2.493792, 2.220792, 2.478292, 2.365834,
+        2.410667, 2.418625, 2.3915, 2.397042, 2.776625, 2.32025, 2.212084,
+        2.248833
+      ]
+    },
+    {
+      "method": "POST",
+      "repeat": 2,
+      "concurrency": 1,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 4.933709,
+      "p95_ms": 5.522542,
+      "max_ms": 5.907625,
+      "wall_s": 0.24507270904723555,
+      "throughput_rps": 204.0210849848767,
+      "status_counts": {
+        "201": 50
+      },
+      "latencies_ms": [
+        5.4095, 4.90725, 4.783167, 4.192, 3.966625, 4.0405, 4.353042, 4.128541,
+        4.4315, 4.264541, 4.101958, 5.04725, 4.815083, 4.936875, 4.927792,
+        5.001208, 4.840042, 4.766125, 5.060166, 4.720875, 5.014042, 5.522542,
+        4.847208, 5.161459, 4.956459, 5.624916, 5.064708, 5.401458, 4.739083,
+        4.739333, 4.622, 4.796833, 5.248959, 5.239917, 5.283708, 5.094542,
+        4.933709, 4.976584, 4.969583, 5.037041, 5.26, 5.16825, 4.964875,
+        4.776791, 4.77425, 5.0805, 4.909042, 5.907625, 5.261584, 4.87725
+      ]
+    },
+    {
+      "method": "POST",
+      "repeat": 2,
+      "concurrency": 4,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 6.548792,
+      "p95_ms": 7.864208,
+      "max_ms": 7.987958,
+      "wall_s": 0.08517079195007682,
+      "throughput_rps": 587.0557130583885,
+      "status_counts": {
+        "201": 50
+      },
+      "latencies_ms": [
+        7.961041, 7.273209, 7.864208, 7.987958, 6.621542, 7.12975, 6.476,
+        6.404709, 6.83175, 6.469334, 6.447958, 6.28775, 6.361459, 6.309666,
+        6.714167, 6.061083, 6.678042, 6.33225, 6.351, 6.2355, 7.21675, 6.827833,
+        6.888208, 6.634417, 6.681416, 6.683708, 6.6995, 6.337375, 6.866333,
+        6.876042, 6.950584, 7.15275, 6.4005, 6.232292, 6.275667, 6.733333,
+        5.769292, 6.878666, 6.568833, 6.625542, 6.256666, 6.20225, 6.548792,
+        6.456959, 6.628541, 6.214, 6.222708, 5.892834, 5.412167, 5.205375
+      ]
+    },
+    {
+      "method": "GET",
+      "repeat": 3,
+      "concurrency": 1,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 1.725917,
+      "p95_ms": 2.344791,
+      "max_ms": 3.048833,
+      "wall_s": 0.08821891702245921,
+      "throughput_rps": 566.7718635366012,
+      "status_counts": {
+        "200": 50
+      },
+      "latencies_ms": [
+        1.676958, 1.403917, 1.644375, 1.399, 1.344667, 1.348708, 1.389708,
+        1.488583, 1.412792, 1.288625, 1.3275, 1.429291, 1.725917, 3.048833,
+        1.747667, 1.537042, 1.537625, 1.614375, 1.398333, 1.301167, 1.259834,
+        1.376667, 1.662917, 1.6855, 1.689, 1.711875, 1.838417, 2.859542,
+        2.040833, 2.143708, 1.869916, 1.884667, 1.772791, 1.906917, 2.069959,
+        1.83575, 1.9065, 1.763167, 2.344791, 1.972625, 1.753792, 1.695209,
+        1.907208, 1.97625, 1.975875, 1.97175, 1.964166, 2.159666, 1.998958,
+        2.028083
+      ]
+    },
+    {
+      "method": "GET",
+      "repeat": 3,
+      "concurrency": 4,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 2.380416,
+      "p95_ms": 3.226708,
+      "max_ms": 3.667209,
+      "wall_s": 0.03230716707184911,
+      "throughput_rps": 1547.644208135091,
+      "status_counts": {
+        "200": 50
+      },
+      "latencies_ms": [
+        3.226708, 3.667209, 3.4145, 3.053583, 2.143041, 2.054, 2.1975, 2.228167,
+        2.414375, 2.448125, 2.163208, 2.165792, 2.5495, 2.527417, 2.132125,
+        2.077917, 2.234041, 2.1775, 2.316916, 2.357417, 2.386666, 2.469,
+        2.420459, 2.220458, 2.380416, 2.337166, 2.327916, 2.392541, 2.5795,
+        2.569208, 2.562708, 2.48925, 2.611417, 2.4055, 2.782708, 2.816667,
+        2.300167, 2.507125, 2.286542, 2.422875, 2.376125, 3.01025, 2.130208,
+        2.730875, 2.179583, 2.942084, 1.980875, 2.33375, 2.033792, 2.053333
+      ]
+    },
+    {
+      "method": "POST",
+      "repeat": 3,
+      "concurrency": 1,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 5.025375,
+      "p95_ms": 5.691125,
+      "max_ms": 7.495459,
+      "wall_s": 0.259169458062388,
+      "throughput_rps": 192.92396709786635,
+      "status_counts": {
+        "201": 50
+      },
+      "latencies_ms": [
+        5.026959, 4.997166, 5.231917, 5.691125, 4.974083, 4.965041, 4.709125,
+        5.12475, 4.990958, 5.563375, 5.236208, 5.025375, 4.977333, 5.047625,
+        5.13075, 5.066834, 4.980583, 5.01425, 5.197958, 4.9025, 5.462916,
+        5.127166, 5.065125, 4.791333, 4.865625, 4.718375, 4.877834, 4.962166,
+        4.950375, 4.872875, 5.097583, 5.672042, 5.984375, 5.500834, 5.601917,
+        5.470125, 5.155875, 5.014708, 4.928417, 5.225458, 4.903125, 4.882458,
+        4.872042, 5.680583, 5.406958, 7.495459, 5.637167, 4.980375, 5.018791,
+        4.955458
+      ]
+    },
+    {
+      "method": "POST",
+      "repeat": 3,
+      "concurrency": 4,
+      "requests": 50,
+      "success": 50,
+      "errors": 0,
+      "p50_ms": 6.333625,
+      "p95_ms": 6.907834,
+      "max_ms": 7.393834,
+      "wall_s": 0.08093854098115116,
+      "throughput_rps": 617.7526725079455,
+      "status_counts": {
+        "201": 50
+      },
+      "latencies_ms": [
+        6.688667, 6.788458, 6.948125, 7.393834, 6.627542, 6.907834, 6.343708,
+        6.210583, 6.750167, 6.336375, 6.535375, 6.275, 6.73275, 6.333625,
+        6.486125, 6.523167, 6.285167, 6.813042, 6.804083, 6.028834, 5.88225,
+        6.132375, 6.213208, 6.286084, 5.799666, 6.204291, 6.241625, 6.354792,
+        6.060125, 5.666458, 6.903917, 6.189625, 5.814167, 5.812083, 6.288375,
+        6.364291, 6.414833, 6.106625, 5.818875, 6.471584, 6.352083, 6.665917,
+        5.928208, 6.353709, 5.922583, 6.481584, 6.340042, 6.133708, 5.334708,
+        4.605375
+      ]
+    }
+  ],
+  "resources": {
+    "api": [
+      {
+        "offset_s": 0.005798749974928796,
+        "cpu_percent_ps": 7.3,
+        "rss_kib": 83856
+      },
+      {
+        "offset_s": 0.264484417042695,
+        "cpu_percent_ps": 44.1,
+        "rss_kib": 97184
+      },
+      {
+        "offset_s": 0.5186137079726905,
+        "cpu_percent_ps": 44.7,
+        "rss_kib": 98224
+      },
+      {
+        "offset_s": 0.7774937499780208,
+        "cpu_percent_ps": 53.7,
+        "rss_kib": 99744
+      },
+      {
+        "offset_s": 1.0316676669754088,
+        "cpu_percent_ps": 57.7,
+        "rss_kib": 102640
+      },
+      {
+        "offset_s": 1.2855409580515698,
+        "cpu_percent_ps": 50.5,
+        "rss_kib": 111376
+      }
+    ],
+    "postgres": [
+      {
+        "offset_s": 1.00786816701293,
+        "cpu_percent": "22.17%",
+        "memory_usage_limit": "28.34MiB / 512MiB"
+      },
+      {
+        "offset_s": 3.0111108330311254,
+        "cpu_percent": "0.07%",
+        "memory_usage_limit": "28.62MiB / 512MiB"
+      }
+    ]
+  },
+  "postgres_version": "PostgreSQL 17.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit",
+  "api_bind": "127.0.0.1:62564",
+  "database_bind": "127.0.0.1:62518",
+  "payload_bytes": 752,
+  "browser_exit": 0,
+  "ready_available": {
+    "n": 20,
+    "latencies_ms": [
+      9.9805, 4.788541, 4.19925, 3.80175, 3.575708, 3.418334, 3.396042,
+      3.222834, 3.17725, 3.052083, 2.988417, 2.948584, 2.889958, 2.844083,
+      2.813292, 2.8545, 2.347333, 2.092792, 1.956167, 2.011584
+    ],
+    "wall_s": 0.06850549997761846,
+    "p50_ms": 2.988417,
+    "p95_ms": 4.788541,
+    "max_ms": 9.9805
+  },
+  "ready_detection_from_stop_s": 0.1316410000436008,
+  "recovery_attempts": [503, 200],
+  "recovery_seconds": 0.3900035829283297,
+  "same_api_process_after_recovery": true,
+  "ready_pause_recovery_seconds": 0.0028137919725850224,
+  "rows": ["313", "625", "2500"],
+  "performance_errors": 0,
+  "completed": true,
+  "container_removed": true,
+  "owned_processes_stopped": true
+}

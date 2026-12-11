@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-24",
+  "head": "291aaa20bb1c2e00e334f9ec25fa25ecaeae26c4",
+  "requests_per_cell_repeat": 50,
+  "repeats": 3,
+  "worktree": "published 291aaa2, clean independent install",
+  "source_sha256": {
+    "apps/api/src/main.ts": "f4d6290b921781909c8c9fafda1e1ab235f0b7339727e503c0ddff26b28b9aaf",
+    "apps/api/src/startup-config.ts": "7b216f6e27fcdc6fdaf10418334ea034b567e31d2af7a12f8b7408c4728e3ff7",
+    "apps/api/src/database/readiness.service.ts": "87b4b44cf7c76122c79b1d74e713e2f48c2fe722c7f1873458e31c04740d0931",
+    "apps/api/src/database/readiness.controller.ts": "792628ca5f1d453c33c6bce9c2e3badf5d83230e8effd7541199a6c34d1fedd2"
+  },
+  "concurrency": [1, 4],
+  "warmup_per_method": 10,
+  "http": [
+    {
+      "label": "default flag ready absent",
+      "status": 404,
+      "elapsed_ms": 0.985417,
+      "body": "{\"message\":\"Cannot GET /ready\",\"error\":\"Not Found\",\"statusCode\":404}"
+    },
+    {
+      "label": "default flag health",
+      "status": 200,
+      "elapsed_ms": 0.512375,
+      "body": "{\"status\":\"ok\"}"
+    },
+    {
+      "label": "default flag quiz route absent",
+      "status": 404,
+      "elapsed_ms": 0.425708,
+      "body": "{\"message\":\"Cannot GET /quizzes/123e4567-e89b-42d3-a456-426614174000\",\"error\":\"Not Found\",\"statusCode\":404}"
+    },
+    {
+      "label": "POST valid",
+      "status": 201,
+      "elapsed_ms": 18.712083,
+      "body": "{\"id\":\"9824a9f3-5c5b-4504-b9a9-8182373890e5\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:04:38.930Z\",\"questions\":[{\"id\":\"f3da0654-6b15-40cd-8a70-5bad5a4783d9\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"1e162fd9-a661-4f3a-9730-c8fe178fdbb1\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"
+    },
+    {
+      "label": "GET saved",
+      "status": 200,
+      "elapsed_ms": 3.563209,
+      "body": "{\"id\":\"9824a9f3-5c5b-4504-b9a9-8182373890e5\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:04:38.930Z\",\"questions\":[{\"id\":\"f3da0654-6b15-40cd-8a70-5bad5a4783d9\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"1e162fd9-a661-4f3a-9730-c8fe178fdbb1\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"
+    },
+    {
+      "label": "invalid UUID",
+      "status": 400,
+      "elapsed_ms": 0.736875,
+      "body": "{\"message\":\"Validation failed (uuid v 4 is expected)\",\"error\":\"Bad Request\",\"statusCode\":400}"
+    },
+    {
+      "label": "missing quiz",
+      "status": 404,
+      "elapsed_ms": 1.39775,
+      "body": "{\"code\":\"QUIZ_NOT_FOUND\",\"message\":\"Квиз не найден.\"}"
+    },
+    {
+      "label": "malformed JSON",
+      "status": 400,
+      "elapsed_ms": 0.84275,
+      "body": "{\"message\":\"Unexpected end of JSON input\",\"error\":\"Bad Request\",\"statusCode\":400}"
+    },
+    {
+      "label": "oversized JSON",
+      "status": 413,
+      "elapsed_ms": 0.939667,
+      "body": "{\"statusCode\":413,\"message\":\"request entity too large\"}"
+    },
+    {
+      "label": "structured validation",
+      "status": 400,
+      "elapsed_ms": 0.602958,
+      "body": "{\"code\":\"INVALID_QUIZ\",\"errors\":[{\"code\":\"OUT_OF_RANGE\",\"field\":\"questions[0].timeLimitSeconds\",\"message\":\"Значение должно быть от 5 до 120 включительно.\"}]}"
+    }
+  ],
+  "startup": [
+    {
+      "label": "PORT=abc",
+      "exit": 1,
+      "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"
+    },
+    {
+      "label": "PORT=0",
+      "exit": 1,
+      "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"
+    },
+    {
+      "label": "PORT=65536",
+      "exit": 1,
+      "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"
+    },
+    {
+      "label": "PORT=3000.5",
+      "exit": 1,
+      "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"
+    },
+    {
+      "label": "missing DATABASE_URL",
+      "exit": 1,
+      "output": "[Nest] 86114  - 11/24/2026, 7:04:30 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86114  - 11/24/2026, 7:04:30 PM   ERROR [ExceptionHandler] Error: DATABASE_URL обязателен при ENABLE_QUIZ_API=true.\n    at new PrismaService (/private/tmp/quiz009-clean-bok0k2gw/repo/apps/api/dist/database/prisma.service.js:19:19)\n    at Injector.instantiateClass (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:418:19)\n    at callback (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:70:45)\n    at async Injector.resolveConstructorParams (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:170:24)\n    at async Injector.loadInstance (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:75:13)\n    at async Injector.loadProvider (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:103:9)\n    at async /private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:56:13\n    at async Promise.all (index 3)\n    at async InstanceLoader.createInstancesOfProviders (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:55:9)\n    at async /private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:40:13\n"
+    },
+    {
+      "label": "invalid DATABASE_URL protocol",
+      "exit": 1,
+      "output": "[Nest] 86115  - 11/24/2026, 7:04:30 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86115  - 11/24/2026, 7:04:30 PM   ERROR [ExceptionHandler] Error: DATABASE_URL должен быть корректным PostgreSQL URL.\n    at new PrismaService (/private/tmp/quiz009-clean-bok0k2gw/repo/apps/api/dist/database/prisma.service.js:29:19)\n    at Injector.instantiateClass (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:418:19)\n    at callback (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:70:45)\n    at async Injector.resolveConstructorParams (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:170:24)\n    at async Injector.loadInstance (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:75:13)\n    at async Injector.loadProvider (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:103:9)\n    at async /private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:56:13\n    at async Promise.all (index 3)\n    at async InstanceLoader.createInstancesOfProviders (/private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:55:9)\n    at async /private/tmp/quiz009-clean-bok0k2gw/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:40:13\n"
+    },
+    {
+      "label": "unavailable PostgreSQL at startup",
+      "exit": 1,
+      "output": "[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [InstanceLoader] AppModule dependencies initialized +569ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [InstanceLoader] QuizzesModule dependencies initialized +1ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RoutesResolver] AppController {/}: +4ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RouterExplorer] Mapped {/health, GET} route +2ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RoutesResolver] QuizzesController {/quizzes}: +0ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RouterExplorer] Mapped {/quizzes, POST} route +1ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RouterExplorer] Mapped {/quizzes/:id, GET} route +1ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RoutesResolver] ReadinessController {/}: +0ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RouterExplorer] Mapped {/ready, GET} route +0ms\nAPI не запущен. Проверьте конфигурацию подключения к БД.\n"
+    }
+  ],
+  "performance": [],
+  "resources": {
+    "api": [],
+    "postgres": []
+  },
+  "postgres_version": "PostgreSQL 17.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit",
+  "api_bind": "127.0.0.1:62374",
+  "database_bind": "127.0.0.1:62349",
+  "payload_bytes": 752,
+  "browser_exit": 0,
+  "completed": false,
+  "failure": "AssertionError: ",
+  "container_removed": true,
+  "owned_processes_stopped": true
+}

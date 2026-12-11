@@ -1,0 +1,144 @@
+2026-11-24 Europe/Moscow. 009s actual compiled main; only owned PostgreSQL, four shutdown scenarios.
+$ docker run -d --name quiz009s-f71c4684be --memory=512m --cpus=2 -e POSTGRES_PASSWORD -e POSTGRES_USER=quiz009s -e POSTGRES_DB=quiz009s_test -p 127.0.0.1:62678:5432 postgres:17.6-alpine
+33741ed4e6e24016cf7a691e5d6ed116657dcb73ccaaf5980921b42aad53dc57
+exit=0
+$ pnpm --filter @quiz/api db:migrate
+
+> @quiz/api@0.0.0 db:migrate <CLEAN_ROOT>/repo/apps/api
+> node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "quiz009s_test", schema "public" at "127.0.0.1:62678"
+
+1 migration found in prisma/migrations
+
+Applying migration `202611170001_init_quizzes`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611170001_init_quizzes/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+../../.env not found. Continuing without it.
+exit=0
+$ pnpm --filter @quiz/api test:integration
+
+> @quiz/api@0.0.0 test:integration <CLEAN_ROOT>/repo/apps/api
+> pnpm prepare:api && vitest run test/database.integration.test.ts
+
+
+> @quiz/api@0.0.0 prepare:api <CLEAN_ROOT>/repo/apps/api
+> pnpm --filter @quiz/shared build && prisma generate
+
+
+> @quiz/shared@0.0.0 build <CLEAN_ROOT>/repo/packages/shared
+> tsc
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 49ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+ RUN  v3.2.4 <CLEAN_ROOT>/repo/apps/api
+
+ ✓ test/database.integration.test.ts (5 tests) 551ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:05:49
+   Duration  1.03s (transform 77ms, setup 0ms, collect 285ms, tests 551ms, environment 0ms, prepare 50ms)
+
+exit=0
+OWNED API node dist/main.js, PORT=62704, ENABLE_QUIZ_API=true
+$ docker pause quiz009s-f71c4684be
+quiz009s-f71c4684be
+exit=0
+PAUSED READY {"wave": 1, "requests": 8, "latencies_ms": [1508.0390829825774, 1507.467917050235, 1507.997417007573, 1507.6945419423282, 1507.9385419376194, 1507.4020000174642, 1508.0203750403598, 1508.0860420130193], "statuses": [503, 503, 503, 503, 503, 503, 503, 503]}
+PAUSED READY {"wave": 2, "requests": 8, "latencies_ms": [1.8905409378930926, 3.459166968241334, 3.526999964378774, 2.772917039692402, 2.1940830629318953, 3.8024160312488675, 3.961542039178312, 2.479374990798533], "statuses": [503, 503, 503, 503, 503, 503, 503, 503]}
+PAUSED READY {"wave": 3, "requests": 8, "latencies_ms": [1.668625045567751, 1.6590839950367808, 3.0309170251712203, 2.6616660179570317, 3.280750010162592, 2.0817919867113233, 3.044291981495917, 2.310957992449403], "statuses": [503, 503, 503, 503, 503, 503, 503, 503]}
+PAUSED READY {"wave": 4, "requests": 8, "latencies_ms": [1.4672919642180204, 2.607709029689431, 1.5866250032559037, 2.75608291849494, 2.0052919862791896, 2.1542080212384462, 2.4205000372603536, 1.6006670193746686], "statuses": [503, 503, 503, 503, 503, 503, 503, 503]}
+$ docker unpause quiz009s-f71c4684be
+quiz009s-f71c4684be
+exit=0
+SHUTDOWN {"case": "healthy SIGTERM after readiness recovery", "signal": "SIGTERM", "mixed_signals": false, "exit": -15, "elapsed_ms": 3.8593339268118143, "deadline_markers": 0, "children_before": [], "children_remaining": []}
+OWNED API stdout/stderr (safe):
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [InstanceLoader] AppModule dependencies initialized +9ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [InstanceLoader] QuizzesModule dependencies initialized +0ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [RoutesResolver] AppController {/}: +2ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [RouterExplorer] Mapped {/health, GET} route +1ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [RoutesResolver] QuizzesController {/quizzes}: +0ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [RouterExplorer] Mapped {/quizzes, POST} route +0ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [RouterExplorer] Mapped {/quizzes/:id, GET} route +0ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [RoutesResolver] ReadinessController {/}: +0ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [RouterExplorer] Mapped {/ready, GET} route +1ms
+[Nest] 86890  - 11/24/2026, 7:05:50 PM     LOG [NestApplication] Nest application successfully started +12ms
+
+OWNED API node dist/main.js, PORT=62751, ENABLE_QUIZ_API=true
+$ docker pause quiz009s-f71c4684be
+quiz009s-f71c4684be
+exit=0
+SHUTDOWN {"case": "paused DB without readiness query", "signal": "SIGTERM", "mixed_signals": false, "exit": -15, "elapsed_ms": 3.8376660086214542, "deadline_markers": 0, "children_before": [], "children_remaining": []}
+OWNED API stdout/stderr (safe):
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [InstanceLoader] AppModule dependencies initialized +9ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [InstanceLoader] QuizzesModule dependencies initialized +0ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [RoutesResolver] AppController {/}: +1ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [RouterExplorer] Mapped {/health, GET} route +1ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [RoutesResolver] QuizzesController {/quizzes}: +1ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [RouterExplorer] Mapped {/quizzes, POST} route +0ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [RouterExplorer] Mapped {/quizzes/:id, GET} route +0ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [RoutesResolver] ReadinessController {/}: +0ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [RouterExplorer] Mapped {/ready, GET} route +0ms
+[Nest] 86896  - 11/24/2026, 7:05:52 PM     LOG [NestApplication] Nest application successfully started +11ms
+
+$ docker unpause quiz009s-f71c4684be
+quiz009s-f71c4684be
+exit=0
+OWNED API node dist/main.js, PORT=62758, ENABLE_QUIZ_API=true
+$ docker pause quiz009s-f71c4684be
+quiz009s-f71c4684be
+exit=0
+SHUTDOWN {"case": "paused DB with pending readiness", "signal": "SIGTERM", "mixed_signals": true, "exit": 1, "elapsed_ms": 5052.377582993358, "deadline_markers": 1, "children_before": [], "children_remaining": []}
+OWNED API stdout/stderr (safe):
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [InstanceLoader] AppModule dependencies initialized +9ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [InstanceLoader] QuizzesModule dependencies initialized +0ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [RoutesResolver] AppController {/}: +2ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [RouterExplorer] Mapped {/health, GET} route +1ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [RoutesResolver] QuizzesController {/quizzes}: +0ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [RouterExplorer] Mapped {/quizzes, POST} route +0ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [RouterExplorer] Mapped {/quizzes/:id, GET} route +0ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [RoutesResolver] ReadinessController {/}: +0ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [RouterExplorer] Mapped {/ready, GET} route +1ms
+[Nest] 86901  - 11/24/2026, 7:05:52 PM     LOG [NestApplication] Nest application successfully started +12ms
+SHUTDOWN_DEADLINE: штатное завершение API не завершилось за 5000 мс; принудительная остановка.
+
+$ docker unpause quiz009s-f71c4684be
+quiz009s-f71c4684be
+exit=0
+OWNED API node dist/main.js, PORT=62784, ENABLE_QUIZ_API=true
+SHUTDOWN {"case": "restart after forced termination, healthy SIGINT", "signal": "SIGINT", "mixed_signals": false, "exit": -2, "elapsed_ms": 7.316541043110192, "deadline_markers": 0, "children_before": [], "children_remaining": []}
+OWNED API stdout/stderr (safe):
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [InstanceLoader] AppModule dependencies initialized +8ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [InstanceLoader] QuizzesModule dependencies initialized +0ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [RoutesResolver] AppController {/}: +2ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [RouterExplorer] Mapped {/health, GET} route +2ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [RoutesResolver] QuizzesController {/quizzes}: +0ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [RouterExplorer] Mapped {/quizzes, POST} route +0ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [RouterExplorer] Mapped {/quizzes/:id, GET} route +0ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [RoutesResolver] ReadinessController {/}: +0ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [RouterExplorer] Mapped {/ready, GET} route +0ms
+[Nest] 86934  - 11/24/2026, 7:05:58 PM     LOG [NestApplication] Nest application successfully started +11ms
+
+009s_REAL_POSTGRES_SHUTDOWN_COMPLETE
+$ docker rm -f -v quiz009s-f71c4684be
+quiz009s-f71c4684be
+exit=0

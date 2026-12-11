@@ -1,0 +1,565 @@
+2026-11-24 Europe/Moscow. Task 009; independent GitHub clone main/291aaa20bb1c2e00e334f9ec25fa25ecaeae26c4. No initial node_modules/dist/.env; isolated pnpm store.
+
+$ node --version
+v24.22.2
+exit=0
+
+$ pnpm --version
+10.34.9
+exit=0
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		15.7.1
+BuildVersion:		24G231
+exit=0
+
+$ uname -m
+arm64
+exit=0
+
+$ docker version --format {{.Client.Version}} / {{.Server.Version}}
+29.5.2 / 29.2.1
+exit=0
+
+$ docker info --format CPUs={{.NCPU}} MemoryBytes={{.MemTotal}}
+CPUs=2 MemoryBytes=2054303744
+exit=0
+
+$ docker-compose --version
+Docker Compose version 5.1.4
+exit=0
+
+$ /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --version
+Google Chrome 159.0.8154.13
+exit=0
+
+$ pnpm install --frozen-lockfile --store-dir <CLEAN_ROOT>/pnpm-store
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +469
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ WARN  GET https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz error (ENOTFOUND). Will retry in 10 seconds. 2 retries left.
+Progress: resolved 469, reused 0, downloaded 42, added 40
+Progress: resolved 469, reused 0, downloaded 130, added 130
+Progress: resolved 469, reused 0, downloaded 166, added 166
+Progress: resolved 469, reused 0, downloaded 194, added 194
+Progress: resolved 469, reused 0, downloaded 211, added 211
+Progress: resolved 469, reused 0, downloaded 247, added 247
+Progress: resolved 469, reused 0, downloaded 294, added 294
+Progress: resolved 469, reused 0, downloaded 393, added 393
+Progress: resolved 469, reused 0, downloaded 462, added 462
+Progress: resolved 469, reused 0, downloaded 468, added 467
+Progress: resolved 469, reused 0, downloaded 469, added 469, done
+.../node_modules/@prisma/engines postinstall$ node scripts/postinstall.js
+.../esbuild@0.25.12/node_modules/esbuild postinstall$ node install.js
+.../node_modules/@prisma/engines postinstall: Done
+.../esbuild@0.25.12/node_modules/esbuild postinstall: Done
+.../node_modules/prisma preinstall$ node scripts/preinstall-entry.js
+.../node_modules/prisma preinstall: Done
+.../node_modules/@prisma/client postinstall$ node scripts/postinstall.js
+.../node_modules/@prisma/client postinstall: prisma:warn We could not find your Prisma schema in the default locations (see: https://pris.ly/d/prisma-schema-location).
+.../node_modules/@prisma/client postinstall: If you have a Prisma schema file in a custom path, you will need to run
+.../node_modules/@prisma/client postinstall: `prisma generate --schema=./path/to/your/schema.prisma` to generate Prisma Client.
+.../node_modules/@prisma/client postinstall: If you do not have a Prisma schema file yet, you can ignore this message.
+.../node_modules/@prisma/client postinstall: Done
+
+devDependencies:
++ @eslint/js 9.39.1
++ eslint 9.39.1
++ globals 16.5.0
++ prettier 3.6.2
++ typescript 5.9.3
++ typescript-eslint 8.46.4
+
+Done in 13.9s using pnpm v10.34.9
+exit=0
+
+$ pnpm lint
+
+> hexlet-quiz-platform@0.0.0 lint <CLEAN_ROOT>/repo
+> eslint .
+
+exit=0
+
+$ pnpm typecheck
+
+> hexlet-quiz-platform@0.0.0 typecheck <CLEAN_ROOT>/repo
+> pnpm -r typecheck
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit -p tsconfig.test.json
+packages/shared typecheck: Done
+apps/web typecheck$ tsc --noEmit
+apps/api typecheck$ pnpm prepare:api && tsc --noEmit
+apps/api typecheck: > @quiz/api@0.0.0 prepare:api <CLEAN_ROOT>/repo/apps/api
+apps/api typecheck: > pnpm --filter @quiz/shared build && prisma generate
+apps/api typecheck: > @quiz/shared@0.0.0 build <CLEAN_ROOT>/repo/packages/shared
+apps/api typecheck: > tsc
+apps/web typecheck: Done
+apps/api typecheck: Prisma schema loaded from prisma/schema.prisma
+apps/api typecheck: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 93ms
+apps/api typecheck: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api typecheck: Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+apps/api typecheck: Done
+exit=0
+
+$ pnpm test
+
+> hexlet-quiz-platform@0.0.0 test <CLEAN_ROOT>/repo
+> pnpm -r --if-present test
+
+Scope: 3 of 4 workspace projects
+packages/shared test$ vitest run
+packages/shared test:  RUN  v3.2.4 <CLEAN_ROOT>/repo/packages/shared
+packages/shared test:  ✓ src/question-validation.test.ts (98 tests) 9ms
+packages/shared test:  ✓ src/answer-scoring.test.ts (179 tests) 281ms
+packages/shared test:  Test Files  2 passed (2)
+packages/shared test:       Tests  277 passed (277)
+packages/shared test:    Start at  19:02:51
+packages/shared test:    Duration  597ms (transform 149ms, setup 0ms, collect 191ms, tests 290ms, environment 0ms, prepare 100ms)
+packages/shared test: Done
+apps/web test$ vitest run
+apps/api test$ pnpm prepare:api && tsc -p tsconfig.build.json && vitest run --exclude 'test/database.integration.test.ts'
+apps/api test: > @quiz/api@0.0.0 prepare:api <CLEAN_ROOT>/repo/apps/api
+apps/api test: > pnpm --filter @quiz/shared build && prisma generate
+apps/api test: > @quiz/shared@0.0.0 build <CLEAN_ROOT>/repo/packages/shared
+apps/api test: > tsc
+apps/web test:  RUN  v3.2.4 <CLEAN_ROOT>/repo/apps/web
+apps/api test: Prisma schema loaded from prisma/schema.prisma
+apps/api test: ┌─────────────────────────────────────────────────────────┐
+apps/api test: │  Update available 6.19.0 -> 8.0.0-rc.35                 │
+apps/api test: │                                                         │
+apps/api test: │  This is a major update - please follow the guide at    │
+apps/api test: │  https://pris.ly/d/major-version-upgrade                │
+apps/api test: │                                                         │
+apps/api test: │  Run the following to update                            │
+apps/api test: │    npm i --save-dev prisma@latest                       │
+apps/api test: │    npm i @prisma/client@latest                          │
+apps/api test: └─────────────────────────────────────────────────────────┘
+apps/api test: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 103ms
+apps/api test: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api test: Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+apps/web test:  ✓ src/quiz-api.test.ts (42 tests) 17ms
+apps/web test:  ✓ src/quiz-draft.test.ts (6 tests) 4ms
+apps/web test:  ✓ src/App.test.tsx (30 tests) 644ms
+apps/web test:  ✓ src/QuizWorkspace.test.tsx (19 tests) 958ms
+apps/web test:  Test Files  4 passed (4)
+apps/web test:       Tests  97 passed (97)
+apps/web test:    Start at  19:02:52
+apps/web test:    Duration  1.84s (transform 219ms, setup 283ms, collect 511ms, tests 1.62s, environment 1.42s, prepare 221ms)
+apps/api test:  RUN  v3.2.4 <CLEAN_ROOT>/repo/apps/api
+apps/web test: Done
+apps/api test:  ✓ test/database-config.test.ts (4 tests) 2ms
+apps/api test:  ✓ test/readiness-lifecycle.test.ts (7 tests) 13ms
+apps/api test:  ✓ test/prepare-quiz.test.ts (21 tests) 6ms
+apps/api test:  ✓ test/startup.test.ts (13 tests) 407ms
+apps/api test:  ✓ test/health.test.ts (1 test) 75ms
+apps/api test:  ✓ test/quizzes-http.test.ts (7 tests) 104ms
+apps/api test:  ✓ test/shutdown-watchdog.test.ts (6 tests) 290ms
+apps/api test:  ✓ test/readiness.test.ts (4 tests) 1609ms
+apps/api test:    ✓ hung operation is bounded, shared, and safely settles after HTTP timeout  1519ms
+apps/api test:  ✓ test/shutdown-process.test.ts (1 test) 5379ms
+apps/api test:    ✓ compiled main forces bounded stop when a lifecycle hook never settles  5378ms
+apps/api test:  Test Files  9 passed (9)
+apps/api test:       Tests  64 passed (64)
+apps/api test:    Start at  19:02:54
+apps/api test:    Duration  5.66s (transform 414ms, setup 0ms, collect 2.14s, tests 7.88s, environment 1ms, prepare 531ms)
+apps/api test: Done
+exit=0
+
+$ pnpm build
+
+> hexlet-quiz-platform@0.0.0 build <CLEAN_ROOT>/repo
+> pnpm -r build
+
+Scope: 3 of 4 workspace projects
+packages/shared build$ tsc
+packages/shared build: Done
+apps/api build$ pnpm prepare:api && tsc -p tsconfig.build.json
+apps/web build$ tsc --noEmit && vite build
+apps/api build: > @quiz/api@0.0.0 prepare:api <CLEAN_ROOT>/repo/apps/api
+apps/api build: > pnpm --filter @quiz/shared build && prisma generate
+apps/api build: > @quiz/shared@0.0.0 build <CLEAN_ROOT>/repo/packages/shared
+apps/api build: > tsc
+apps/api build: Prisma schema loaded from prisma/schema.prisma
+apps/api build: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 46ms
+apps/api build: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api build: Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+apps/web build: vite v7.2.2 building client environment for production...
+apps/web build: transforming...
+apps/web build: ✓ 37 modules transformed.
+apps/api build: Done
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                   0.40 kB │ gzip:  0.27 kB
+apps/web build: dist/assets/index-D16bYaXG.css   12.21 kB │ gzip:  3.62 kB
+apps/web build: dist/assets/index-Bf37ExKy.js   219.71 kB │ gzip: 69.25 kB
+apps/web build: ✓ built in 520ms
+apps/web build: Done
+exit=0
+
+$ pnpm format:check
+
+> hexlet-quiz-platform@0.0.0 format:check <CLEAN_ROOT>/repo
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+
+$ git diff --check
+
+exit=0
+
+$ pnpm audit --json
+Raw response: 009-dependency-audit.json
+exit=1
+2026-11-24 Europe/Moscow. PM04 baseline: disposable container only, bounded HTTP load. Client report date supplied explicitly; durations use perf_counter_ns.
+STARTUP {"label": "PORT=abc", "exit": 1, "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"}
+STARTUP {"label": "PORT=0", "exit": 1, "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"}
+STARTUP {"label": "PORT=65536", "exit": 1, "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"}
+STARTUP {"label": "PORT=3000.5", "exit": 1, "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"}
+STARTUP {"label": "missing DATABASE_URL", "exit": 1, "output": "[Nest] 86114  - 11/24/2026, 7:04:30 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86114  - 11/24/2026, 7:04:30 PM   ERROR [ExceptionHandler] Error: DATABASE_URL обязателен при ENABLE_QUIZ_API=true.\n    at new PrismaService (<CLEAN_ROOT>/repo/apps/api/dist/database/prisma.service.js:19:19)\n    at Injector.instantiateClass (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:418:19)\n    at callback (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:70:45)\n    at async Injector.resolveConstructorParams (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:170:24)\n    at async Injector.loadInstance (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:75:13)\n    at async Injector.loadProvider (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:103:9)\n    at async <CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:56:13\n    at async Promise.all (index 3)\n    at async InstanceLoader.createInstancesOfProviders (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:55:9)\n    at async <CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:40:13\n"}
+STARTUP {"label": "invalid DATABASE_URL protocol", "exit": 1, "output": "[Nest] 86115  - 11/24/2026, 7:04:30 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86115  - 11/24/2026, 7:04:30 PM   ERROR [ExceptionHandler] Error: DATABASE_URL должен быть корректным PostgreSQL URL.\n    at new PrismaService (<CLEAN_ROOT>/repo/apps/api/dist/database/prisma.service.js:29:19)\n    at Injector.instantiateClass (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:418:19)\n    at callback (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:70:45)\n    at async Injector.resolveConstructorParams (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:170:24)\n    at async Injector.loadInstance (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:75:13)\n    at async Injector.loadProvider (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:103:9)\n    at async <CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:56:13\n    at async Promise.all (index 3)\n    at async InstanceLoader.createInstancesOfProviders (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:55:9)\n    at async <CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:40:13\n"}
+STARTUP {"label": "unavailable PostgreSQL at startup", "exit": 1, "output": "[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [InstanceLoader] AppModule dependencies initialized +569ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [InstanceLoader] QuizzesModule dependencies initialized +1ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RoutesResolver] AppController {/}: +4ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RouterExplorer] Mapped {/health, GET} route +2ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RoutesResolver] QuizzesController {/quizzes}: +0ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RouterExplorer] Mapped {/quizzes, POST} route +1ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RouterExplorer] Mapped {/quizzes/:id, GET} route +1ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RoutesResolver] ReadinessController {/}: +0ms\n[Nest] 86116  - 11/24/2026, 7:04:31 PM     LOG [RouterExplorer] Mapped {/ready, GET} route +0ms\nAPI не запущен. Проверьте конфигурацию подключения к БД.\n"}
+$ docker run -d --name quiz009-6a4dc2b9b6 --label quiz-diagnostics=009 --memory=512m --cpus=2 -e POSTGRES_PASSWORD -e POSTGRES_DB=quiz009_test -e POSTGRES_USER=quiz009 -p 127.0.0.1:62349:5432 postgres:17.6-alpine
+a77298218a966d2065077e90e6f628c80d6040901a31c661d5d898c38a810646
+exit=0
+$ docker port quiz009-6a4dc2b9b6 5432/tcp
+127.0.0.1:62349
+exit=0
+$ pnpm --filter @quiz/api db:validate
+
+> @quiz/api@0.0.0 db:validate <CLEAN_ROOT>/repo/apps/api
+> node --env-file-if-exists=../../.env node_modules/prisma/build/index.js validate
+
+Prisma schema loaded from prisma/schema.prisma
+The schema at prisma/schema.prisma is valid 🚀
+../../.env not found. Continuing without it.
+exit=0
+$ pnpm --filter @quiz/api db:migrate
+
+> @quiz/api@0.0.0 db:migrate <CLEAN_ROOT>/repo/apps/api
+> node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "quiz009_test", schema "public" at "127.0.0.1:62349"
+
+1 migration found in prisma/migrations
+
+Applying migration `202611170001_init_quizzes`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611170001_init_quizzes/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+../../.env not found. Continuing without it.
+exit=0
+$ pnpm --filter @quiz/api exec prisma migrate status
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "quiz009_test", schema "public" at "127.0.0.1:62349"
+
+1 migration found in prisma/migrations
+
+Database schema is up to date!
+exit=0
+$ pnpm --filter @quiz/api db:migrate
+
+> @quiz/api@0.0.0 db:migrate <CLEAN_ROOT>/repo/apps/api
+> node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "quiz009_test", schema "public" at "127.0.0.1:62349"
+
+1 migration found in prisma/migrations
+
+
+No pending migrations to apply.
+../../.env not found. Continuing without it.
+exit=0
+$ pnpm --filter @quiz/api test:integration
+
+> @quiz/api@0.0.0 test:integration <CLEAN_ROOT>/repo/apps/api
+> pnpm prepare:api && vitest run test/database.integration.test.ts
+
+
+> @quiz/api@0.0.0 prepare:api <CLEAN_ROOT>/repo/apps/api
+> pnpm --filter @quiz/shared build && prisma generate
+
+
+> @quiz/shared@0.0.0 build <CLEAN_ROOT>/repo/packages/shared
+> tsc
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 75ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+
+ RUN  v3.2.4 <CLEAN_ROOT>/repo/apps/api
+
+ ✓ test/database.integration.test.ts (5 tests) 451ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:04:37
+   Duration  886ms (transform 84ms, setup 0ms, collect 228ms, tests 451ms, environment 0ms, prepare 45ms)
+
+exit=0
+$ docker exec quiz009-6a4dc2b9b6 psql -U quiz009 -d quiz009_test -Atc SELECT version();
+PostgreSQL 17.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+exit=0
+HTTP default flag ready absent: {"label": "default flag ready absent", "status": 404, "elapsed_ms": 0.985417, "body": "{\"message\":\"Cannot GET /ready\",\"error\":\"Not Found\",\"statusCode\":404}"}
+HTTP default flag health: {"label": "default flag health", "status": 200, "elapsed_ms": 0.512375, "body": "{\"status\":\"ok\"}"}
+HTTP default flag quiz route absent: {"label": "default flag quiz route absent", "status": 404, "elapsed_ms": 0.425708, "body": "{\"message\":\"Cannot GET /quizzes/123e4567-e89b-42d3-a456-426614174000\",\"error\":\"Not Found\",\"statusCode\":404}"}
+$ lsof -nP -a -p 86290 -iTCP -sTCP:LISTEN
+COMMAND   PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    86290 v.nam   21u  IPv4 0x5c595eb05fef5dc9      0t0  TCP 127.0.0.1:62374 (LISTEN)
+exit=0
+HTTP POST valid: {"label": "POST valid", "status": 201, "elapsed_ms": 18.712083, "body": "{\"id\":\"9824a9f3-5c5b-4504-b9a9-8182373890e5\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:04:38.930Z\",\"questions\":[{\"id\":\"f3da0654-6b15-40cd-8a70-5bad5a4783d9\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"1e162fd9-a661-4f3a-9730-c8fe178fdbb1\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"}
+HTTP GET saved: {"label": "GET saved", "status": 200, "elapsed_ms": 3.563209, "body": "{\"id\":\"9824a9f3-5c5b-4504-b9a9-8182373890e5\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:04:38.930Z\",\"questions\":[{\"id\":\"f3da0654-6b15-40cd-8a70-5bad5a4783d9\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"1e162fd9-a661-4f3a-9730-c8fe178fdbb1\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"}
+HTTP invalid UUID: {"label": "invalid UUID", "status": 400, "elapsed_ms": 0.736875, "body": "{\"message\":\"Validation failed (uuid v 4 is expected)\",\"error\":\"Bad Request\",\"statusCode\":400}"}
+HTTP missing quiz: {"label": "missing quiz", "status": 404, "elapsed_ms": 1.39775, "body": "{\"code\":\"QUIZ_NOT_FOUND\",\"message\":\"Квиз не найден.\"}"}
+HTTP malformed JSON: {"label": "malformed JSON", "status": 400, "elapsed_ms": 0.84275, "body": "{\"message\":\"Unexpected end of JSON input\",\"error\":\"Bad Request\",\"statusCode\":400}"}
+HTTP oversized JSON: {"label": "oversized JSON", "status": 413, "elapsed_ms": 0.939667, "body": "{\"statusCode\":413,\"message\":\"request entity too large\"}"}
+HTTP structured validation: {"label": "structured validation", "status": 400, "elapsed_ms": 0.602958, "body": "{\"code\":\"INVALID_QUIZ\",\"errors\":[{\"code\":\"OUT_OF_RANGE\",\"field\":\"questions[0].timeLimitSeconds\",\"message\":\"Значение должно быть от 5 до 120 включительно.\"}]}"}
+Vite startup GET / = 200, proxy GET /api/quizzes/:id = 200; no database credentials passed to Vite.
+CHROME browser exit=0
+{"date":"2026-11-24","mode":"Installed Google Chrome, headless CDP; not manual visual inspection","checks":["Create via editor: exactly one POST, saved UUID shown","Public GET displayed, no correctness field or selection controls","Stopped DB: UI displays temporary server unavailability","Same API/page recovered; saved quiz reloads; no automatic repeat POST"],"widths":[{"width":320,"viewport":320,"scroll":320},{"width":375,"viewport":375,"scroll":375},{"width":430,"viewport":430,"scroll":430},{"width":768,"viewport":768,"scroll":768},{"width":1280,"viewport":1280,"scroll":1280}],"completed":true,"version":{"protocolVersion":"1.3","product":"Chrome/159.0.8154.13","revision":"@4d790f9eb4c8abe65b8aaa3feba664e7c734ba56","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","jsVersion":"15.9.128.11"},"savedId":"7224b500-b8f0-40dd-9493-782611842337","postCount":1}
+
+009_DIAGNOSTICS_FAILED AssertionError:
+$ docker rm -f -v quiz009-6a4dc2b9b6
+quiz009-6a4dc2b9b6
+exit=0
+Cleanup: own API/Vite stopped; disposable container removed if created; existing volumes untouched.
+2026-11-24 Europe/Moscow. PM04 baseline: disposable container only, bounded HTTP load. Client report date supplied explicitly; durations use perf_counter_ns.
+STARTUP {"label": "PORT=abc", "exit": 1, "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"}
+STARTUP {"label": "PORT=0", "exit": 1, "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"}
+STARTUP {"label": "PORT=65536", "exit": 1, "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"}
+STARTUP {"label": "PORT=3000.5", "exit": 1, "output": "PORT должен быть целым десятичным числом от 1 до 65535.\n"}
+STARTUP {"label": "missing DATABASE_URL", "exit": 1, "output": "[Nest] 86491  - 11/24/2026, 7:05:27 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86491  - 11/24/2026, 7:05:27 PM   ERROR [ExceptionHandler] Error: DATABASE_URL обязателен при ENABLE_QUIZ_API=true.\n    at new PrismaService (<CLEAN_ROOT>/repo/apps/api/dist/database/prisma.service.js:19:19)\n    at Injector.instantiateClass (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:418:19)\n    at callback (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:70:45)\n    at async Injector.resolveConstructorParams (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:170:24)\n    at async Injector.loadInstance (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:75:13)\n    at async Injector.loadProvider (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:103:9)\n    at async <CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:56:13\n    at async Promise.all (index 3)\n    at async InstanceLoader.createInstancesOfProviders (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:55:9)\n    at async <CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:40:13\n"}
+STARTUP {"label": "invalid DATABASE_URL protocol", "exit": 1, "output": "[Nest] 86492  - 11/24/2026, 7:05:27 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86492  - 11/24/2026, 7:05:27 PM   ERROR [ExceptionHandler] Error: DATABASE_URL должен быть корректным PostgreSQL URL.\n    at new PrismaService (<CLEAN_ROOT>/repo/apps/api/dist/database/prisma.service.js:29:19)\n    at Injector.instantiateClass (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:418:19)\n    at callback (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:70:45)\n    at async Injector.resolveConstructorParams (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:170:24)\n    at async Injector.loadInstance (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:75:13)\n    at async Injector.loadProvider (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/injector.js:103:9)\n    at async <CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:56:13\n    at async Promise.all (index 3)\n    at async InstanceLoader.createInstancesOfProviders (<CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:55:9)\n    at async <CLEAN_ROOT>/repo/node_modules/.pnpm/@nestjs+core@11.1.8_@nestjs+common@11.1.8_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_679371b49d22e8586c3e5c197689c450/node_modules/@nestjs/core/injector/instance-loader.js:40:13\n"}
+STARTUP {"label": "unavailable PostgreSQL at startup", "exit": 1, "output": "[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [NestFactory] Starting Nest application...\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [InstanceLoader] AppModule dependencies initialized +30ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [InstanceLoader] QuizzesModule dependencies initialized +0ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RoutesResolver] AppController {/}: +2ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RouterExplorer] Mapped {/health, GET} route +1ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RoutesResolver] QuizzesController {/quizzes}: +0ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RouterExplorer] Mapped {/quizzes, POST} route +0ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RouterExplorer] Mapped {/quizzes/:id, GET} route +1ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RoutesResolver] ReadinessController {/}: +0ms\n[Nest] 86493  - 11/24/2026, 7:05:27 PM     LOG [RouterExplorer] Mapped {/ready, GET} route +0ms\nAPI не запущен. Проверьте конфигурацию подключения к БД.\n"}
+$ docker run -d --name quiz009-e69b5269d3 --label quiz-diagnostics=009 --memory=512m --cpus=2 -e POSTGRES_PASSWORD -e POSTGRES_DB=quiz009_test -e POSTGRES_USER=quiz009 -p 127.0.0.1:62518:5432 postgres:17.6-alpine
+44b20990b4f24538de141460a467be88f7f08de8de1cc7d84394ee5ec83c2e40
+exit=0
+$ docker port quiz009-e69b5269d3 5432/tcp
+127.0.0.1:62518
+exit=0
+$ pnpm --filter @quiz/api db:validate
+
+> @quiz/api@0.0.0 db:validate <CLEAN_ROOT>/repo/apps/api
+> node --env-file-if-exists=../../.env node_modules/prisma/build/index.js validate
+
+Prisma schema loaded from prisma/schema.prisma
+The schema at prisma/schema.prisma is valid 🚀
+../../.env not found. Continuing without it.
+exit=0
+$ pnpm --filter @quiz/api db:migrate
+
+> @quiz/api@0.0.0 db:migrate <CLEAN_ROOT>/repo/apps/api
+> node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "quiz009_test", schema "public" at "127.0.0.1:62518"
+
+1 migration found in prisma/migrations
+
+Applying migration `202611170001_init_quizzes`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202611170001_init_quizzes/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+../../.env not found. Continuing without it.
+exit=0
+$ pnpm --filter @quiz/api exec prisma migrate status
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "quiz009_test", schema "public" at "127.0.0.1:62518"
+
+1 migration found in prisma/migrations
+
+Database schema is up to date!
+exit=0
+$ pnpm --filter @quiz/api db:migrate
+
+> @quiz/api@0.0.0 db:migrate <CLEAN_ROOT>/repo/apps/api
+> node --env-file-if-exists=../../.env node_modules/prisma/build/index.js migrate deploy
+
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "quiz009_test", schema "public" at "127.0.0.1:62518"
+
+1 migration found in prisma/migrations
+
+
+No pending migrations to apply.
+../../.env not found. Continuing without it.
+exit=0
+$ pnpm --filter @quiz/api test:integration
+
+> @quiz/api@0.0.0 test:integration <CLEAN_ROOT>/repo/apps/api
+> pnpm prepare:api && vitest run test/database.integration.test.ts
+
+
+> @quiz/api@0.0.0 prepare:api <CLEAN_ROOT>/repo/apps/api
+> pnpm --filter @quiz/shared build && prisma generate
+
+
+> @quiz/shared@0.0.0 build <CLEAN_ROOT>/repo/packages/shared
+> tsc
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 63ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+
+ RUN  v3.2.4 <CLEAN_ROOT>/repo/apps/api
+
+ ✓ test/database.integration.test.ts (5 tests) 464ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:05:33
+   Duration  958ms (transform 97ms, setup 0ms, collect 274ms, tests 464ms, environment 0ms, prepare 56ms)
+
+exit=0
+$ docker exec quiz009-e69b5269d3 psql -U quiz009 -d quiz009_test -Atc SELECT version();
+PostgreSQL 17.6 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 14.2.0) 14.2.0, 64-bit
+exit=0
+HTTP default flag ready absent: {"label": "default flag ready absent", "status": 404, "elapsed_ms": 0.844333, "body": "{\"message\":\"Cannot GET /ready\",\"error\":\"Not Found\",\"statusCode\":404}"}
+HTTP default flag health: {"label": "default flag health", "status": 200, "elapsed_ms": 0.475417, "body": "{\"status\":\"ok\"}"}
+HTTP default flag quiz route absent: {"label": "default flag quiz route absent", "status": 404, "elapsed_ms": 0.375417, "body": "{\"message\":\"Cannot GET /quizzes/123e4567-e89b-42d3-a456-426614174000\",\"error\":\"Not Found\",\"statusCode\":404}"}
+$ lsof -nP -a -p 86664 -iTCP -sTCP:LISTEN
+COMMAND   PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    86664 v.nam   21u  IPv4 0x5bf7fc9e87d66a65      0t0  TCP 127.0.0.1:62564 (LISTEN)
+exit=0
+HTTP POST valid: {"label": "POST valid", "status": 201, "elapsed_ms": 18.834458, "body": "{\"id\":\"2a1b18bb-e365-4a74-b4f4-7fe63b39de35\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:05:34.770Z\",\"questions\":[{\"id\":\"d0c2f653-d814-45ec-8121-c0cea500e634\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"3f9a7552-0bc0-4404-a044-abb0bf94004c\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"}
+HTTP GET saved: {"label": "GET saved", "status": 200, "elapsed_ms": 3.501417, "body": "{\"id\":\"2a1b18bb-e365-4a74-b4f4-7fe63b39de35\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:05:34.770Z\",\"questions\":[{\"id\":\"d0c2f653-d814-45ec-8121-c0cea500e634\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"3f9a7552-0bc0-4404-a044-abb0bf94004c\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"}
+HTTP invalid UUID: {"label": "invalid UUID", "status": 400, "elapsed_ms": 0.683625, "body": "{\"message\":\"Validation failed (uuid v 4 is expected)\",\"error\":\"Bad Request\",\"statusCode\":400}"}
+HTTP missing quiz: {"label": "missing quiz", "status": 404, "elapsed_ms": 1.597583, "body": "{\"code\":\"QUIZ_NOT_FOUND\",\"message\":\"Квиз не найден.\"}"}
+HTTP malformed JSON: {"label": "malformed JSON", "status": 400, "elapsed_ms": 0.879792, "body": "{\"message\":\"Unexpected end of JSON input\",\"error\":\"Bad Request\",\"statusCode\":400}"}
+HTTP oversized JSON: {"label": "oversized JSON", "status": 413, "elapsed_ms": 0.855542, "body": "{\"statusCode\":413,\"message\":\"request entity too large\"}"}
+HTTP structured validation: {"label": "structured validation", "status": 400, "elapsed_ms": 0.5785, "body": "{\"code\":\"INVALID_QUIZ\",\"errors\":[{\"code\":\"OUT_OF_RANGE\",\"field\":\"questions[0].timeLimitSeconds\",\"message\":\"Значение должно быть от 5 до 120 включительно.\"}]}"}
+Vite startup GET / = 200, proxy GET /api/quizzes/:id = 200; no database credentials passed to Vite.
+CHROME browser exit=0
+{"date":"2026-11-24","mode":"Installed Google Chrome, headless CDP; not manual visual inspection","checks":["Create via editor: exactly one POST, saved UUID shown","Public GET displayed, no correctness field or selection controls","Stopped DB: UI displays temporary server unavailability","Same API/page recovered; saved quiz reloads; no automatic repeat POST"],"widths":[{"width":320,"viewport":320,"scroll":320},{"width":375,"viewport":375,"scroll":375},{"width":430,"viewport":430,"scroll":430},{"width":768,"viewport":768,"scroll":768},{"width":1280,"viewport":1280,"scroll":1280}],"completed":true,"version":{"protocolVersion":"1.3","product":"Chrome/159.0.8154.13","revision":"@4d790f9eb4c8abe65b8aaa3feba664e7c734ba56","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","jsVersion":"15.9.128.11"},"savedId":"0f1ab259-1c9f-4043-b501-27e180d083cf","postCount":1}
+
+Warmup: 10 GET + 10 POST, all successful, excluded from performance rows.
+PERF {"method": "GET", "repeat": 1, "concurrency": 1, "requests": 50, "success": 50, "errors": 0, "p50_ms": 2.06975, "p95_ms": 2.730541, "max_ms": 3.892375, "wall_s": 0.1073854579590261, "throughput_rps": 465.612392499904, "status_counts": {"200": 50}}
+PERF {"method": "GET", "repeat": 1, "concurrency": 4, "requests": 50, "success": 50, "errors": 0, "p50_ms": 2.589167, "p95_ms": 19.114291, "max_ms": 24.977542, "wall_s": 0.06178712495602667, "throughput_rps": 809.2300788487009, "status_counts": {"200": 50}}
+PERF {"method": "POST", "repeat": 1, "concurrency": 1, "requests": 50, "success": 50, "errors": 0, "p50_ms": 5.066541, "p95_ms": 7.176584, "max_ms": 8.869541, "wall_s": 0.26558412495069206, "throughput_rps": 188.2642647006214, "status_counts": {"201": 50}}
+PERF {"method": "POST", "repeat": 1, "concurrency": 4, "requests": 50, "success": 50, "errors": 0, "p50_ms": 6.87425, "p95_ms": 8.454167, "max_ms": 10.6005, "wall_s": 0.0903377499198541, "throughput_rps": 553.4784743294916, "status_counts": {"201": 50}}
+PERF {"method": "GET", "repeat": 2, "concurrency": 1, "requests": 50, "success": 50, "errors": 0, "p50_ms": 1.948667, "p95_ms": 2.327041, "max_ms": 2.706125, "wall_s": 0.09540154202841222, "throughput_rps": 524.1005432082968, "status_counts": {"200": 50}}
+PERF {"method": "GET", "repeat": 2, "concurrency": 4, "requests": 50, "success": 50, "errors": 0, "p50_ms": 2.298792, "p95_ms": 2.912125, "max_ms": 3.355583, "wall_s": 0.030269666924141347, "throughput_rps": 1651.818638285804, "status_counts": {"200": 50}}
+PERF {"method": "POST", "repeat": 2, "concurrency": 1, "requests": 50, "success": 50, "errors": 0, "p50_ms": 4.933709, "p95_ms": 5.522542, "max_ms": 5.907625, "wall_s": 0.24507270904723555, "throughput_rps": 204.0210849848767, "status_counts": {"201": 50}}
+PERF {"method": "POST", "repeat": 2, "concurrency": 4, "requests": 50, "success": 50, "errors": 0, "p50_ms": 6.548792, "p95_ms": 7.864208, "max_ms": 7.987958, "wall_s": 0.08517079195007682, "throughput_rps": 587.0557130583885, "status_counts": {"201": 50}}
+PERF {"method": "GET", "repeat": 3, "concurrency": 1, "requests": 50, "success": 50, "errors": 0, "p50_ms": 1.725917, "p95_ms": 2.344791, "max_ms": 3.048833, "wall_s": 0.08821891702245921, "throughput_rps": 566.7718635366012, "status_counts": {"200": 50}}
+PERF {"method": "GET", "repeat": 3, "concurrency": 4, "requests": 50, "success": 50, "errors": 0, "p50_ms": 2.380416, "p95_ms": 3.226708, "max_ms": 3.667209, "wall_s": 0.03230716707184911, "throughput_rps": 1547.644208135091, "status_counts": {"200": 50}}
+PERF {"method": "POST", "repeat": 3, "concurrency": 1, "requests": 50, "success": 50, "errors": 0, "p50_ms": 5.025375, "p95_ms": 5.691125, "max_ms": 7.495459, "wall_s": 0.259169458062388, "throughput_rps": 192.92396709786635, "status_counts": {"201": 50}}
+PERF {"method": "POST", "repeat": 3, "concurrency": 4, "requests": 50, "success": 50, "errors": 0, "p50_ms": 6.333625, "p95_ms": 6.907834, "max_ms": 7.393834, "wall_s": 0.08093854098115116, "throughput_rps": 617.7526725079455, "status_counts": {"201": 50}}
+RESOURCE samples API=6 PostgreSQL=2
+READY_AVAILABLE {"n": 20, "latencies_ms": [9.9805, 4.788541, 4.19925, 3.80175, 3.575708, 3.418334, 3.396042, 3.222834, 3.17725, 3.052083, 2.988417, 2.948584, 2.889958, 2.844083, 2.813292, 2.8545, 2.347333, 2.092792, 1.956167, 2.011584], "wall_s": 0.06850549997761846, "p50_ms": 2.988417, "p95_ms": 4.788541, "max_ms": 9.9805}
+$ docker stop --timeout 2 quiz009-e69b5269d3
+quiz009-e69b5269d3
+exit=0
+HTTP ready while DB stopped: {"label": "ready while DB stopped", "status": 503, "elapsed_ms": 0.843166, "body": "{\"status\":\"not_ready\"}"}
+HTTP GET while DB stopped: {"label": "GET while DB stopped", "status": 503, "elapsed_ms": 1.269208, "body": "{\"code\":\"DATABASE_UNAVAILABLE\",\"message\":\"Не удалось получить квиз.\"}"}
+HTTP POST while DB stopped: {"label": "POST while DB stopped", "status": 503, "elapsed_ms": 1.163291, "body": "{\"code\":\"DATABASE_UNAVAILABLE\",\"message\":\"Не удалось сохранить квиз.\"}"}
+HTTP health while DB stopped: {"label": "health while DB stopped", "status": 200, "elapsed_ms": 0.224084, "body": "{\"status\":\"ok\"}"}
+$ docker start quiz009-e69b5269d3
+quiz009-e69b5269d3
+exit=0
+$ docker port quiz009-e69b5269d3 5432/tcp
+127.0.0.1:62518
+exit=0
+HTTP POST after DB recovery: {"label": "POST after DB recovery", "status": 201, "elapsed_ms": 15.324541, "body": "{\"id\":\"469736e8-e694-4fbb-a709-6e1ed8b87525\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:05:44.066Z\",\"questions\":[{\"id\":\"c70c8b8b-daae-4e9c-a9b8-a6a845e3a7ac\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"70d1989b-4eb5-4419-bced-729e64cc960d\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"}
+Recovery without API restart: True, elapsed_seconds=0.3900035829283297
+HTTP ready after DB restart: {"label": "ready after DB restart", "status": 200, "elapsed_ms": 2.289, "body": "{\"status\":\"ready\"}"}
+$ docker pause quiz009-e69b5269d3
+quiz009-e69b5269d3
+exit=0
+HTTP ready while DB paused 1: {"label": "ready while DB paused 1", "status": 503, "elapsed_ms": 1504.083958, "body": "{\"status\":\"not_ready\"}"}
+HTTP ready while DB paused 2: {"label": "ready while DB paused 2", "status": 503, "elapsed_ms": 1.214375, "body": "{\"status\":\"not_ready\"}"}
+HTTP health while DB paused: {"label": "health while DB paused", "status": 200, "elapsed_ms": 0.722708, "body": "{\"status\":\"ok\"}"}
+$ docker unpause quiz009-e69b5269d3
+quiz009-e69b5269d3
+exit=0
+HTTP ready after unpause: {"label": "ready after unpause", "status": 200, "elapsed_ms": 2.494583, "body": "{\"status\":\"ready\"}"}
+HTTP GET after pause: {"label": "GET after pause", "status": 200, "elapsed_ms": 2.801791, "body": "{\"id\":\"2a1b18bb-e365-4a74-b4f4-7fe63b39de35\",\"title\":\"PM04 synthetic baseline\",\"description\":\"Synthetic data, no user records\",\"category\":\"\",\"createdAt\":\"2026-11-24T16:05:34.770Z\",\"questions\":[{\"id\":\"d0c2f653-d814-45ec-8121-c0cea500e634\",\"type\":\"single\",\"text\":\"Synthetic question single\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]},{\"id\":\"3f9a7552-0bc0-4404-a044-abb0bf94004c\",\"type\":\"multiple\",\"text\":\"Synthetic question multiple\",\"timeLimitSeconds\":30,\"maxPoints\":1000,\"options\":[{\"id\":\"0\",\"text\":\"Option 0\"},{\"id\":\"1\",\"text\":\"Option 1\"},{\"id\":\"2\",\"text\":\"Option 2\"},{\"id\":\"3\",\"text\":\"Option 3\"}]}]}"}
+$ docker exec quiz009-e69b5269d3 psql -U quiz009 -d quiz009_test -Atc SELECT count(*) FROM "Quiz"; SELECT count(*) FROM "Question"; SELECT count(*) FROM "AnswerOption";
+313
+625
+2500
+exit=0
+009_DIAGNOSTICS_COMPLETE performance_errors=0
+$ docker rm -f -v quiz009-e69b5269d3
+quiz009-e69b5269d3
+exit=0
+Cleanup: own API/Vite stopped; disposable container removed if created; existing volumes untouched.
+
+2026-11-24. Verification of new 009 scripts/docs in main working copy; no functional code changes.
+
+$ pnpm lint
+
+> hexlet-quiz-platform@0.0.0 lint <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> eslint .
+
+exit=0
+
+$ pnpm format:check
+
+> hexlet-quiz-platform@0.0.0 format:check <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+
+$ git diff --check
+exit=0
+
+$ docker-compose config --quiet
+exit=0
+
+$ docker ps -a --filter name=quiz009 --format {{.Names}} {{.Status}}
+exit=0
+
+$ sysctl -n hw.memsize hw.ncpu machdep.cpu.brand_string
+17179869184
+10
+Apple M1 Pro
+exit=0
+
+Owned API/Vite/Chrome process scan: 0 remaining
+
+$ pnpm format:check
+
+> hexlet-quiz-platform@0.0.0 format:check <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+
+$ git diff --check
+exit=0
+
+2026-11-24: New untracked-file whitespace verification. Initial helper incorrectly expected --no-index exit0; Git returned1 with empty diagnostics (new-file content diff). Helper interpretation corrected; files were not changed to mask an error.
+$ git diff --no-index --check -- /dev/null <each new text file>
+20 text files checked: no whitespace diagnostics; allowed exit0/1 for no-index content comparison. Independent byte-regex trailing-space/tab check: 0 findings. PNG excluded.
+Historical evidence26/26 SHA-256 unchanged; no functional code/lockfile/migration changes. Clean clone status remained clean. No commit/push.

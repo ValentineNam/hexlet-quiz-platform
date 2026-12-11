@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-11",
+  "scope": "Real installed headless Chrome timeout cleanup only; no DB/UI business scenario",
+  "result": "expected TimeoutExpired",
+  "elapsed_ms": 806.8965000020398,
+  "owned_driver_chrome_remaining": 0
+}

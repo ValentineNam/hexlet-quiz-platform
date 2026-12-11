@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "aggregation": {
+    "scope": "Actual extracted orchestrator blocks; browser child exits42; fixture GET404, no real DB or full script run",
+    "browser_exit": 42,
+    "fixture_errors": 5,
+    "observed_completed": true
+  },
+  "child_cleanup": {
+    "scope": "SIGKILL browser driver as subprocess.run timeout does; real installed headless Chrome, no DB/UI scenario",
+    "driver_exit": -9,
+    "chrome_alive_after_driver_killed": true,
+    "test_cleanup_sent_to_owned_processes": true
+  }
+}

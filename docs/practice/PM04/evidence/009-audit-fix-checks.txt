@@ -1,0 +1,312 @@
+2026-12-11 Europe/Moscow. Regression tests BEFORE fixes; expected failures.
+$ python3 -m unittest discover -s scripts/diagnostics -p test_009_*.py -v
+test_nonzero_exit_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_nonzero_exit_removes_leftover_child_and_profile) ... FAIL
+test_success_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_success_removes_leftover_child_and_profile) ... FAIL
+test_timeout_removes_stubborn_child_and_profile (test_009_operational.ProcessTests.test_timeout_removes_stubborn_child_and_profile) ... FAIL
+test_benchmark_errors_stop_completion (test_009_operational.ResultTests.test_benchmark_errors_stop_completion) ...
+  test_benchmark_errors_stop_completion (test_009_operational.ResultTests.test_benchmark_errors_stop_completion) (errors=1) ... FAIL
+  test_benchmark_errors_stop_completion (test_009_operational.ResultTests.test_benchmark_errors_stop_completion) (errors=5) ... FAIL
+test_browser_failure_stops_main_gate (test_009_operational.ResultTests.test_browser_failure_stops_main_gate) ...
+  test_browser_failure_stops_main_gate (test_009_operational.ResultTests.test_browser_failure_stops_main_gate) (code=1) ... FAIL
+  test_browser_failure_stops_main_gate (test_009_operational.ResultTests.test_browser_failure_stops_main_gate) (code=42) ... FAIL
+test_browser_success_is_accepted (test_009_operational.ResultTests.test_browser_success_is_accepted) ... ok
+test_completion_rechecks_browser_result (test_009_operational.ResultTests.test_completion_rechecks_browser_result) ...
+  test_completion_rechecks_browser_result (test_009_operational.ResultTests.test_completion_rechecks_browser_result) (code=None) ... FAIL
+  test_completion_rechecks_browser_result (test_009_operational.ResultTests.test_completion_rechecks_browser_result) (code=42) ... FAIL
+test_successful_completion_is_preserved (test_009_operational.ResultTests.test_successful_completion_is_preserved) ... ok
+
+======================================================================
+FAIL: test_nonzero_exit_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_nonzero_exit_removes_leftover_child_and_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 166, in test_nonzero_exit_removes_leftover_child_and_profile
+    self.exercise(42)
+    ~~~~~~~~~~~~~^^^^
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 146, in exercise
+    self.assertFalse(live, 'Driver left its owned child running')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : Driver left its owned child running
+
+======================================================================
+FAIL: test_success_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_success_removes_leftover_child_and_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 163, in test_success_removes_leftover_child_and_profile
+    self.exercise(0)
+    ~~~~~~~~~~~~~^^^
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 146, in exercise
+    self.assertFalse(live, 'Driver left its owned child running')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : Driver left its owned child running
+
+======================================================================
+FAIL: test_timeout_removes_stubborn_child_and_profile (test_009_operational.ProcessTests.test_timeout_removes_stubborn_child_and_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 160, in test_timeout_removes_stubborn_child_and_profile
+    self.exercise('timeout')
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 146, in exercise
+    self.assertFalse(live, 'Driver left its owned child running')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : Driver left its owned child running
+
+======================================================================
+FAIL: test_benchmark_errors_stop_completion (test_009_operational.ResultTests.test_benchmark_errors_stop_completion) (errors=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 75, in test_benchmark_errors_stop_completion
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_benchmark_errors_stop_completion (test_009_operational.ResultTests.test_benchmark_errors_stop_completion) (errors=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 75, in test_benchmark_errors_stop_completion
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_browser_failure_stops_main_gate (test_009_operational.ResultTests.test_browser_failure_stops_main_gate) (code=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 60, in test_browser_failure_stops_main_gate
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_browser_failure_stops_main_gate (test_009_operational.ResultTests.test_browser_failure_stops_main_gate) (code=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 60, in test_browser_failure_stops_main_gate
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_completion_rechecks_browser_result (test_009_operational.ResultTests.test_completion_rechecks_browser_result) (code=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 84, in test_completion_rechecks_browser_result
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_completion_rechecks_browser_result (test_009_operational.ResultTests.test_completion_rechecks_browser_result) (code=42)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/scripts/diagnostics/test_009_operational.py", line 84, in test_completion_rechecks_browser_result
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.871s
+
+FAILED (failures=9)
+
+exit=1
+
+2026-12-11. AFTER fixes
+$ python3 -B -m unittest discover -s scripts/diagnostics -p test_009_*.py -v
+test_nonzero_exit_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_nonzero_exit_removes_leftover_child_and_profile) ... ok
+test_success_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_success_removes_leftover_child_and_profile) ... ok
+test_timeout_removes_stubborn_child_and_profile (test_009_operational.ProcessTests.test_timeout_removes_stubborn_child_and_profile) ... ok
+test_benchmark_errors_stop_completion (test_009_operational.ResultTests.test_benchmark_errors_stop_completion) ... ok
+test_browser_failure_stops_main_gate (test_009_operational.ResultTests.test_browser_failure_stops_main_gate) ... ok
+test_browser_success_is_accepted (test_009_operational.ResultTests.test_browser_success_is_accepted) ... ok
+test_completion_rechecks_browser_result (test_009_operational.ResultTests.test_completion_rechecks_browser_result) ... ok
+test_successful_completion_is_preserved (test_009_operational.ResultTests.test_successful_completion_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.711s
+
+OK
+exit=0
+
+2026-12-11 Europe/Moscow. Full checks after diagnostic-only fixes. Node24.22.2/pnpm10.34.9. DB environment removed; no fresh Docker17.6/DB integration run claimed in this stage.
+
+$ pnpm install --frozen-lockfile
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 515ms using pnpm v10.34.9
+exit=0
+
+$ pnpm lint
+
+> hexlet-quiz-platform@0.0.0 lint <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> eslint .
+
+exit=0
+
+$ pnpm typecheck
+
+> hexlet-quiz-platform@0.0.0 typecheck <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> pnpm -r typecheck
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc --noEmit -p tsconfig.test.json
+packages/shared typecheck: Done
+apps/api typecheck$ pnpm prepare:api && tsc --noEmit
+apps/web typecheck$ tsc --noEmit
+apps/api typecheck: > @quiz/api@0.0.0 prepare:api <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/api
+apps/api typecheck: > pnpm --filter @quiz/shared build && prisma generate
+apps/api typecheck: > @quiz/shared@0.0.0 build <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/packages/shared
+apps/api typecheck: > tsc
+apps/web typecheck: Done
+apps/api typecheck: Prisma schema loaded from prisma/schema.prisma
+apps/api typecheck: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 48ms
+apps/api typecheck: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api typecheck: Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+apps/api typecheck: Done
+exit=0
+
+$ pnpm test
+
+> hexlet-quiz-platform@0.0.0 test <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> pnpm -r --if-present test
+
+Scope: 3 of 4 workspace projects
+packages/shared test$ vitest run
+packages/shared test:  RUN  v3.2.4 <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/packages/shared
+packages/shared test:  ✓ src/question-validation.test.ts (98 tests) 9ms
+packages/shared test:  ✓ src/answer-scoring.test.ts (179 tests) 267ms
+packages/shared test:  Test Files  2 passed (2)
+packages/shared test:       Tests  277 passed (277)
+packages/shared test:    Start at  14:42:29
+packages/shared test:    Duration  659ms (transform 269ms, setup 0ms, collect 305ms, tests 277ms, environment 0ms, prepare 123ms)
+packages/shared test: Done
+apps/api test$ pnpm prepare:api && tsc -p tsconfig.build.json && vitest run --exclude 'test/database.integration.test.ts'
+apps/web test$ vitest run
+apps/api test: > @quiz/api@0.0.0 prepare:api <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/api
+apps/api test: > pnpm --filter @quiz/shared build && prisma generate
+apps/api test: > @quiz/shared@0.0.0 build <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/packages/shared
+apps/api test: > tsc
+apps/web test:  RUN  v3.2.4 <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/web
+apps/web test:  ✓ src/quiz-api.test.ts (42 tests) 13ms
+apps/web test:  ✓ src/quiz-draft.test.ts (6 tests) 4ms
+apps/api test: Prisma schema loaded from prisma/schema.prisma
+apps/api test: ┌─────────────────────────────────────────────────────────┐
+apps/api test: │  Update available 6.19.0 -> 8.0.0-rc.42                 │
+apps/api test: │                                                         │
+apps/api test: │  This is a major update - please follow the guide at    │
+apps/api test: │  https://pris.ly/d/major-version-upgrade                │
+apps/api test: │                                                         │
+apps/api test: │  Run the following to update                            │
+apps/api test: │    npm i --save-dev prisma@latest                       │
+apps/api test: │    npm i @prisma/client@latest                          │
+apps/api test: └─────────────────────────────────────────────────────────┘
+apps/api test: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 55ms
+apps/api test: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api test: Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+apps/web test:  ✓ src/App.test.tsx (30 tests) 578ms
+apps/web test:  ✓ src/QuizWorkspace.test.tsx (19 tests) 874ms
+apps/web test:  Test Files  4 passed (4)
+apps/web test:       Tests  97 passed (97)
+apps/web test:    Start at  14:42:30
+apps/web test:    Duration  1.80s (transform 170ms, setup 305ms, collect 482ms, tests 1.47s, environment 1.52s, prepare 212ms)
+apps/web test: Done
+apps/api test:  RUN  v3.2.4 <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/api
+apps/api test:  ✓ test/database-config.test.ts (4 tests) 2ms
+apps/api test:  ✓ test/readiness-lifecycle.test.ts (7 tests) 10ms
+apps/api test:  ✓ test/prepare-quiz.test.ts (21 tests) 5ms
+apps/api test:  ✓ test/startup.test.ts (13 tests) 418ms
+apps/api test:  ✓ test/health.test.ts (1 test) 84ms
+apps/api test:  ✓ test/shutdown-watchdog.test.ts (6 tests) 291ms
+apps/api test:  ✓ test/quizzes-http.test.ts (7 tests) 119ms
+apps/api test:  ✓ test/readiness.test.ts (4 tests) 1602ms
+apps/api test:    ✓ hung operation is bounded, shared, and safely settles after HTTP timeout  1510ms
+apps/api test:  ✓ test/shutdown-process.test.ts (1 test) 5468ms
+apps/api test:    ✓ compiled main forces bounded stop when a lifecycle hook never settles  5467ms
+apps/api test:  Test Files  9 passed (9)
+apps/api test:       Tests  64 passed (64)
+apps/api test:    Start at  14:42:32
+apps/api test:    Duration  5.75s (transform 425ms, setup 0ms, collect 2.56s, tests 8.00s, environment 1ms, prepare 666ms)
+apps/api test: Done
+exit=0
+
+$ python3 -B -m unittest discover -s scripts/diagnostics -p test_009_*.py -v
+test_nonzero_exit_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_nonzero_exit_removes_leftover_child_and_profile) ... ok
+test_success_removes_leftover_child_and_profile (test_009_operational.ProcessTests.test_success_removes_leftover_child_and_profile) ... ok
+test_timeout_removes_stubborn_child_and_profile (test_009_operational.ProcessTests.test_timeout_removes_stubborn_child_and_profile) ... ok
+test_benchmark_errors_stop_completion (test_009_operational.ResultTests.test_benchmark_errors_stop_completion) ... ok
+test_browser_failure_stops_main_gate (test_009_operational.ResultTests.test_browser_failure_stops_main_gate) ... ok
+test_browser_success_is_accepted (test_009_operational.ResultTests.test_browser_success_is_accepted) ... ok
+test_completion_rechecks_browser_result (test_009_operational.ResultTests.test_completion_rechecks_browser_result) ... ok
+test_successful_completion_is_preserved (test_009_operational.ResultTests.test_successful_completion_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.612s
+
+OK
+exit=0
+
+$ pnpm build
+
+> hexlet-quiz-platform@0.0.0 build <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> pnpm -r build
+
+Scope: 3 of 4 workspace projects
+packages/shared build$ tsc
+packages/shared build: Done
+apps/api build$ pnpm prepare:api && tsc -p tsconfig.build.json
+apps/web build$ tsc --noEmit && vite build
+apps/api build: > @quiz/api@0.0.0 prepare:api <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/apps/api
+apps/api build: > pnpm --filter @quiz/shared build && prisma generate
+apps/api build: > @quiz/shared@0.0.0 build <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform/packages/shared
+apps/api build: > tsc
+apps/api build: Prisma schema loaded from prisma/schema.prisma
+apps/api build: ✔ Generated Prisma Client (v6.19.0) to ./../../node_modules/.pnpm/@prisma+client@6.19.0_prisma@6.19.0_typescript@5.9.3__typescript@5.9.3/node_modules/@prisma/client in 43ms
+apps/api build: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+apps/api build: Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+apps/web build: vite v7.2.2 building client environment for production...
+apps/web build: transforming...
+apps/web build: ✓ 37 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: dist/index.html                   0.40 kB │ gzip:  0.27 kB
+apps/web build: dist/assets/index-D16bYaXG.css   12.21 kB │ gzip:  3.62 kB
+apps/web build: dist/assets/index-Bf37ExKy.js   219.71 kB │ gzip: 69.25 kB
+apps/web build: ✓ built in 525ms
+apps/web build: Done
+apps/api build: Done
+exit=0
+
+$ pnpm format:check
+
+> hexlet-quiz-platform@0.0.0 format:check <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+
+$ git diff --check
+
+exit=0
+
+$ pnpm exec prettier --write docs/practice/PM04/evidence/009-audit-fixes.md docs/practice/PM04/progress.md
+docs/practice/PM04/evidence/009-audit-fixes.md 30ms (unchanged)
+docs/practice/PM04/progress.md 18ms (unchanged)
+exit=0
+
+$ pnpm format:check
+
+> hexlet-quiz-platform@0.0.0 format:check <HOME>/Documents/Projects/0_Hexlet/hexlet-quiz-platform
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+exit=0
+
+$ git diff --check
+exit=0
+
+Final scope verification: app/packages/package.json/lockfile/migrations/CI unchanged; index empty. Original45 evidence files unchanged (26 pre009 +19 historical009). New text trailing whitespace, key/token markers and missing local Markdown targets:0. Python source AST and JSON parsing passed. No commit/push.

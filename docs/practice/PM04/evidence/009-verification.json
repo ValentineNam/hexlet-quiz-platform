@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-24",
+  "published_sha": "291aaa20bb1c2e00e334f9ec25fa25ecaeae26c4",
+  "historical_evidence_files_unchanged": 26,
+  "functional_code_dependencies_migrations_unchanged": true,
+  "clean_clone_status": "clean",
+  "new_text_files_trailing_whitespace": 0,
+  "new_text_files_key_token_markers": 0,
+  "local_relative_markdown_links": "all targets exist",
+  "scope": "Regex/token-marker scan, not exhaustive secret or production security audit",
+  "owned_containers_remaining": 0,
+  "owned_api_vite_chrome_processes_remaining": 0
+}
